@@ -44,7 +44,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <Logo onClick={() => setOpen(false)} />
+        <Logo draw onClick={() => setOpen(false)} />
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.03] p-1">

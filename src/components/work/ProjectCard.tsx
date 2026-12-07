@@ -5,7 +5,18 @@ import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 
 /** Clean portfolio card: one screenshot, name, industry and platform. */
-export function ProjectCard({ project, className, priority }: { project: Project; className?: string; priority?: boolean }) {
+export function ProjectCard({
+  project,
+  className,
+  priority,
+  tone = "light",
+}: {
+  project: Project;
+  className?: string;
+  priority?: boolean;
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -13,7 +24,7 @@ export function ProjectCard({ project, className, priority }: { project: Project
       className={cn("group block focus-visible:outline-offset-4", className)}
       aria-label={`${project.name} — view case study`}
     >
-      <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink/[0.04] ring-1 ring-ink/[0.06]">
+      <div className={cn("relative aspect-[16/11] overflow-hidden rounded-2xl", dark ? "bg-white/[0.04] ring-1 ring-white/10" : "bg-ink/[0.04] ring-1 ring-ink/[0.06]")}>
         <Image
           src={`/work/${project.slug}.webp`}
           alt={`Homepage of ${project.name}`}
@@ -26,12 +37,15 @@ export function ProjectCard({ project, className, priority }: { project: Project
       <div className="mt-5 flex items-start justify-between gap-6">
         <div className="min-w-0">
           <h3 className="text-xl font-semibold tracking-[-0.02em]">{project.name.split(" — ")[0]}</h3>
-          <p className="mt-1 text-[14px] text-ink/50">
+          <p className={cn("mt-1 text-[14px]", dark ? "text-white/50" : "text-ink/50")}>
             {project.industry.split(" — ")[0]} · {project.platform}
           </p>
         </div>
         <ArrowUpRight
-          className="mt-1 size-5 shrink-0 text-ink/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+          className={cn(
+            "mt-1 size-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5",
+            dark ? "text-white/40 group-hover:text-lime" : "text-ink/40 group-hover:text-ink",
+          )}
           aria-hidden
         />
       </div>

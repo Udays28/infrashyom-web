@@ -7,6 +7,10 @@ import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
+import { Faq } from "@/components/sections/Faq";
+import { JsonLd } from "@/components/JsonLd";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { faqs } from "@/content/company";
 
 export const metadata = pageMeta({
   title: "Contact Us — Discuss Your Project",
@@ -90,6 +94,25 @@ export default function ContactPage() {
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="border-t border-ink/[0.07] bg-paper py-16 sm:py-24">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }}
+        />
+        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHeading
+            eyebrow="FAQ"
+            title={<>Questions we <span className="accent">hear often.</span></>}
+            intro="Still unsure? WhatsApp or call us — happy to talk it through."
+            className="lg:flex-col lg:items-start"
+          />
+          <Faq items={faqs} />
         </div>
       </section>
     </>
