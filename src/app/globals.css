@@ -219,3 +219,16 @@ h1, h2, h3, .font-display {
 .road-stop .stop-icon { transition: background-color 0.5s ease; background: var(--color-paper); }
 .road-stop.is-on .stop-card { box-shadow: 5px 5px 0 0 #0a0a0a; transform: translateY(-4px); }
 .road-stop.is-on .stop-icon { background: var(--color-lime); }
+
+/* Footer chai: steam rises and fades */
+.steam {
+  animation: steam 2.4s ease-in-out infinite;
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(3px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam { animation: none; }
+}
