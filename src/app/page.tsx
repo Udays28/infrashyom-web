@@ -1,25 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Hammer,
-  MessageCircle,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ShopifyResults } from "@/components/sections/ShopifyResults";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WorkChats } from "@/components/work/WorkChats";
+import { ProcessRoad } from "@/components/sections/ProcessRoad";
 import { ServicePicker } from "@/components/sections/ServicePicker";
 import { site } from "@/content/site";
-
-const steps = [
-  { icon: MessageCircle, title: "Talk", body: "Tell us how things run today. On a call, on WhatsApp, or over chai." },
-  { icon: Hammer, title: "Build", body: "We build in small pieces and show you working software every week." },
-  { icon: TrendingUp, title: "Grow", body: "After launch we stay on for fixes, improvements and new features." },
-];
 
 export default function Home() {
   return (
@@ -155,31 +144,9 @@ export default function Home() {
             <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.045em] text-balance">
               How it works, <span className="hl">no jargon.</span>
             </h2>
+            <p className="mt-4 text-[17px] text-ink/60">Four stops, one road. Sit back, we&apos;ll drive.</p>
           </Reveal>
-          <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-            {steps.map((st, i) => (
-              <Reveal as="li" key={st.title} delay={i * 0.08} className="relative text-center">
-                <span className="relative mx-auto grid size-20 place-items-center rounded-[1.6rem] border-[1.5px] border-ink bg-lime shadow-[5px_5px_0_0_#0a0a0a]">
-                  <st.icon className="size-8" strokeWidth={1.75} aria-hidden />
-                  <span className="absolute -right-3 -top-3 grid size-8 place-items-center rounded-full bg-ink text-[13px] font-bold text-lime">
-                    {i + 1}
-                  </span>
-                </span>
-                <h3 className="mt-7 text-[26px] font-extrabold tracking-[-0.035em]">{st.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-[16px] leading-relaxed text-ink/60">{st.body}</p>
-                {i < steps.length - 1 && (
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 120 40"
-                    className="absolute -right-[18%] top-6 hidden w-[36%] text-ink/60 md:block"
-                  >
-                    <path d="M4 26 C 34 4, 78 4, 110 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="5 6" />
-                    <path d="M99 11 L111 21 L96 25" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </Reveal>
-            ))}
-          </ol>
+          <ProcessRoad />
         </div>
       </section>
 

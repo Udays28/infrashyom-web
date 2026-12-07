@@ -213,3 +213,9 @@ h1, h2, h3, .font-display {
 @media (prefers-reduced-motion: reduce) {
   .ding { animation: none; opacity: 1; }
 }
+
+/* Process road: a stop lights up once the scooter reaches it */
+.road-stop .stop-card { transition: box-shadow 0.5s ease, transform 0.5s ease; }
+.road-stop .stop-icon { transition: background-color 0.5s ease; background: var(--color-paper); }
+.road-stop.is-on .stop-card { box-shadow: 5px 5px 0 0 #0a0a0a; transform: translateY(-4px); }
+.road-stop.is-on .stop-icon { background: var(--color-lime); }
