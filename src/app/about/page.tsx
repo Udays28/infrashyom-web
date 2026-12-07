@@ -1,18 +1,16 @@
+import Image from "next/image";
+import { Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { team, values, engagementModels, faqs } from "@/content/company";
-import { StatsBand } from "@/components/sections/StatsBand";
 import { Faq } from "@/components/sections/Faq";
-import Image from "next/image";
-import { Target, ShieldCheck, Users, Infinity as InfinityIcon } from "lucide-react";
+import { Counter } from "@/components/motion/Counter";
 import { ProductMockup } from "@/components/mockups/ProductMockup";
+import { team, values, engagementModels, faqs, stats } from "@/content/company";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-
-const valueIcons = [Target, ShieldCheck, Users, InfinityIcon];
+import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
   title: "About Infrashyom: Software Engineering Company in Bhopal",
@@ -21,39 +19,57 @@ export const metadata = pageMeta({
   path: "/about",
 });
 
+const noteColors = ["#fff3a8", "#f9a8d4", "#7dd3fc", "#86efac"];
+const noteTilts = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
+const ticketColors = ["#7dd3fc", "#c6ff00", "#fdba74"];
+
+function Sticker({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={cn("inline-flex -rotate-2 items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-[13px] font-semibold", className)}>
+      <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-lime" /> {children}
+    </p>
+  );
+}
+
 export default function AboutPage() {
   const founder = team[0];
   return (
     <>
       <PageHero
         eyebrow="About us"
-        title={<>We build the software <span className="accent">businesses run on.</span></>}
-        intro={`${site.legalName} is a software engineering company based in ${site.address.locality}, ${site.address.region}. We design and develop operations platforms, web applications and online stores for businesses that are ready to stop running on spreadsheets.`}
+        title={<>Made in Bhopal. <span className="accent">Done with spreadsheets.</span></>}
+        intro={`${site.legalName} is a software company in ${site.address.locality}, ${site.address.region}. We build the websites, stores and systems that growing businesses run on.`}
         crumbs={[{ label: "About", href: "/about" }]}
       />
 
       {/* Story */}
       <section className="bg-paper py-20 sm:py-28">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="eyebrow text-lime-700"><span className="size-1.5 rounded-full bg-lime-600" /> Our story</p>
-            <h2 className="mt-4 text-h2 font-semibold">From client websites to <span className="accent">business platforms.</span></h2>
+            <Sticker>How it started</Sticker>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              We came for the website. <span className="hl">We stayed</span> for the mess behind it.
+            </h2>
             <p className="mt-6 text-[17px] leading-relaxed text-ink/65">
-              We started by building websites for hospitals, clinics and brands, and kept seeing the same mess behind them: orders in spreadsheets, deliveries over calls.
+              We started by building websites for hospitals, clinics and brands, and kept seeing the same thing behind them: orders in spreadsheets, deliveries over calls, payments in someone&apos;s notebook.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/65">
               So we built the systems behind the storefront too. Today we do both: the face of a business and the software that runs it.
             </p>
           </Reveal>
-          {/* collage: website → phone → operations software */}
           <Reveal delay={0.08} className="relative pb-10 pr-6 sm:pb-16 sm:pr-12" aria-hidden>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)] ring-1 ring-ink/10">
-              <Image src="/work/lake-city-hospital.webp" alt="" fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover object-top" />
+            <div className="relative -rotate-1 overflow-hidden rounded-2xl border-[1.5px] border-ink bg-white shadow-[7px_7px_0_0_#0a0a0a]">
+              <div className="flex items-center gap-1.5 border-b-[1.5px] border-ink px-3 py-2">
+                <span className="size-2 rounded-full bg-[#ff5f57]" />
+                <span className="size-2 rounded-full bg-[#febc2e]" />
+                <span className="size-2 rounded-full bg-[#28c840]" />
+              </div>
+              <Image src="/work/lake-city-hospital.webp" alt="" width={1440} height={900} sizes="(min-width:1024px) 45vw, 90vw" className="block h-auto w-full" />
             </div>
-            <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] overflow-hidden rounded-2xl shadow-2xl">
+            <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] rotate-2 overflow-hidden rounded-2xl border-[1.5px] border-ink shadow-[6px_6px_0_0_#0a0a0a]">
               <ProductMockup kind="orders" compact className="h-full" />
             </div>
-            <div className="absolute -left-3 bottom-0 w-[22%] overflow-hidden rounded-[1.1rem] border-4 border-ink bg-ink shadow-2xl sm:-left-6">
+            <div className="absolute -left-3 bottom-0 w-[22%] -rotate-3 overflow-hidden rounded-[1.1rem] border-4 border-ink bg-ink shadow-[5px_5px_0_0_#0a0a0a] sm:-left-6">
               <div className="relative aspect-[390/844]">
                 <Image src="/work/mummas-cart-mobile.webp" alt="" fill sizes="140px" className="object-cover object-top" />
               </div>
@@ -62,42 +78,55 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission / vision */}
-      <section className="bg-lime py-20 text-ink sm:py-28">
-        <div className="container-x grid gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 md:grid-cols-2">
-          <Reveal className="bg-white p-10 sm:p-14">
-            <p className="eyebrow text-ink"><span className="size-1.5 rounded-full bg-ink" /> Mission</p>
-            <p className="mt-6 text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
-              To replace manual, fragmented business processes with software that is simple to use and built to last.
+      {/* One line */}
+      <section className="dots relative overflow-hidden bg-lime py-20 text-ink sm:py-28">
+        <div className="container-x">
+          <Reveal>
+            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-ink/60">Our whole job, in one line</p>
+            <p className="mt-5 max-w-5xl font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              Replace the chaos with software people <span className="underline decoration-ink decoration-[6px] underline-offset-[10px]">actually enjoy</span> using.
             </p>
           </Reveal>
-          <Reveal delay={0.06} className="bg-white p-10 sm:p-14">
-            <p className="eyebrow text-ink"><span className="size-1.5 rounded-full bg-ink" /> Vision</p>
-            <p className="mt-6 text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
-              To be the technology partner growing businesses in India and beyond trust to engineer their operations.
-            </p>
-          </Reveal>
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <Reveal className="-rotate-1 rounded-[1.5rem] border-[1.5px] border-ink bg-white p-7 shadow-[6px_6px_0_0_#0a0a0a] sm:p-9">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">Mission</p>
+              <p className="mt-3 text-[clamp(1.15rem,1.8vw,1.4rem)] font-bold leading-snug tracking-[-0.02em]">
+                Replace manual, scattered business processes with software that is simple to use and built to last.
+              </p>
+            </Reveal>
+            <Reveal delay={0.06} className="rotate-1 rounded-[1.5rem] border-[1.5px] border-ink bg-ink p-7 text-white shadow-[6px_6px_0_0_rgba(10,10,10,0.35)] sm:p-9">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-lime">Vision</p>
+              <p className="mt-3 text-[clamp(1.15rem,1.8vw,1.4rem)] font-bold leading-snug tracking-[-0.02em]">
+                Be the technology partner growing businesses in India and beyond trust to engineer their operations.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Values + approach */}
+      {/* House rules */}
       <section className="bg-paper py-20 sm:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Core values" title={<>How we work <span className="accent">with clients.</span></>} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal>
+            <Sticker>How we work</Sticker>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              Our <span className="hl">house rules.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.05}>
-                <div className="h-full rounded-2xl border border-ink/[0.08] bg-white p-7">
-                  {(() => {
-                    const VIcon = valueIcons[i % valueIcons.length];
-                    return (
-                      <span className="grid size-12 place-items-center rounded-full bg-lime text-ink">
-                        <VIcon className="size-5" aria-hidden />
-                      </span>
-                    );
-                  })()}
-                  <h3 className="mt-6 text-lg font-semibold tracking-tight">{v.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink/60">{v.body}</p>
+                <div
+                  className={cn(
+                    "relative h-full border-[1.5px] border-ink p-7 shadow-[5px_5px_0_0_#0a0a0a] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1",
+                    noteTilts[i % noteTilts.length],
+                  )}
+                  style={{ backgroundColor: noteColors[i % noteColors.length] }}
+                >
+                  <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-2 bg-white/70" />
+                  <p className="font-mono text-[12px] font-bold text-ink/50">Rule {String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.05] tracking-[-0.04em]">{v.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{v.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -105,26 +134,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Capabilities */}
-      <section className="border-y border-ink/[0.07] bg-white py-20 sm:py-28">
+      {/* Numbers */}
+      <section className="bg-ink py-20 text-white sm:py-24">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="Capabilities"
-            title={<>What we bring <span className="accent">to the table.</span></>}
-            intro="Strategy, design, engineering and support under one roof."
-          />
-        </div>
-        <div className="container-x mt-16">
-          <StatsBand dark={false} />
+          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-white/45">So far</p>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.06}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className={cn("block font-display text-[clamp(3rem,6vw,5.5rem)] font-extrabold leading-none tracking-[-0.06em]", i % 2 === 0 ? "text-lime" : "text-white")}>
+                    <Counter to={s.value} suffix={s.suffix} />
+                  </span>
+                  <span className="mt-3 block text-[16px] font-bold">{s.label}</span>
+                  <span className="mt-1 block text-[13px] text-white/50">{s.note}</span>
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 
-
       {/* Founder */}
       <section id="leadership" className="scroll-mt-24 bg-paper py-20 sm:py-28">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal className="relative mx-auto w-full max-w-[460px]">
-            <div className="relative aspect-[4/4.4] overflow-hidden rounded-[2.5rem] bg-lime">
+            <div className="relative aspect-[4/4.4] overflow-hidden rounded-[2.5rem] border-[1.5px] border-ink bg-lime shadow-[8px_8px_0_0_#0a0a0a]">
               <div aria-hidden className="dots absolute right-6 top-6 size-24 text-ink/25" />
               <Image
                 src="/team/uday-sharma-cutout.webp"
@@ -140,9 +175,7 @@ export default function AboutPage() {
           </Reveal>
           <div>
             <Reveal>
-              <p className="inline-flex -rotate-2 items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-[13px] font-semibold">
-                <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-lime" /> The founder
-              </p>
+              <Sticker>The founder</Sticker>
               <h2 className="mt-6 text-[clamp(2.6rem,5.6vw,4.6rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
                 Hi, I&apos;m <span className="hl">{founder.name.split(" ")[0]}.</span>
               </h2>
@@ -174,18 +207,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Engagement */}
-      <section className="bg-white py-20 text-ink sm:py-28">
+      {/* Ways to work together */}
+      <section className="border-t-[1.5px] border-ink/10 bg-white py-20 sm:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="How we engage" title="Flexible ways to work together" />
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          <Reveal>
+            <Sticker>Working together</Sticker>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              Three ways in. <span className="hl">Pick one.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-7 lg:grid-cols-3">
             {engagementModels.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.08} className="h-full">
-                  <div className="flex h-full flex-col rounded-3xl border border-ink/15 bg-white p-8">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">Best for · {m.best}</span>
-                    <h3 className="mt-6 text-2xl font-semibold tracking-tight">{m.title}</h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink/60">{m.body}</p>
+                <div className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border-[1.5px] border-ink bg-white shadow-[6px_6px_0_0_#0a0a0a] transition-transform duration-300 hover:-translate-y-1">
+                  <div className="border-b-[1.5px] border-dashed border-ink p-7" style={{ backgroundColor: ticketColors[i % ticketColors.length] }}>
+                    <p className="font-mono text-[12px] font-bold text-ink/55">Option {String.fromCharCode(65 + i)}</p>
+                    <h3 className="mt-2 font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.04em]">{m.title}</h3>
+                    <p className="mt-2 text-[13px] font-semibold text-ink/70">Best for: {m.best}</p>
                   </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="text-[15px] leading-relaxed text-ink/65">{m.body}</p>
+                    <ul className="mt-5 space-y-2">
+                      {m.points.map((p) => (
+                        <li key={p} className="flex items-center gap-2 text-[14px] font-semibold">
+                          <span className="grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-lime">
+                            <Check className="size-3" strokeWidth={3} aria-hidden />
+                          </span>
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -193,8 +246,13 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-paper py-20 sm:py-28">
-        <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="FAQ" title="Good to know" />
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <Reveal>
+            <Sticker>FAQ</Sticker>
+            <h2 className="mt-6 text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              Good to <span className="hl">know.</span>
+            </h2>
+          </Reveal>
           <Faq items={faqs} />
         </div>
       </section>

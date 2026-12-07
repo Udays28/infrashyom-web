@@ -11,7 +11,7 @@ const subscribe = (cb: () => void) => {
 };
 
 /** Live time in Bhopal; renders nothing until the browser knows the time. */
-export function BhopalClock() {
+export function BhopalClock({ timeClassName = "text-white" }: { timeClassName?: string }) {
   const time = useSyncExternalStore(subscribe, now, () => "");
   if (!time) return null;
   return (
@@ -21,7 +21,7 @@ export function BhopalClock() {
         <span className="relative inline-flex size-2 rounded-full bg-lime" />
       </span>
       <span>
-        <span className="font-semibold text-white">{time}</span> in Bhopal right now
+        <span className={`font-semibold ${timeClassName}`}>{time}</span> in Bhopal right now
       </span>
     </span>
   );

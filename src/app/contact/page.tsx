@@ -1,16 +1,18 @@
 import { Suspense } from "react";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { BhopalClock } from "@/components/layout/FooterBits";
 import { LinkedInIcon, WhatsAppIcon, InstagramIcon } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { Faq } from "@/components/sections/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqs } from "@/content/company";
+import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
   title: "Contact Us: Discuss Your Project",
@@ -18,13 +20,25 @@ export const metadata = pageMeta({
   path: "/contact",
 });
 
+const next = [
+  { n: "1", title: "You send", body: "A form, a WhatsApp, a voice note. Whatever is easiest.", color: "#7dd3fc" },
+  { n: "2", title: "Uday replies", body: "Within one business day, with real questions, not a sales script.", color: "#fff3a8" },
+  { n: "3", title: "We talk it through", body: "A quick call to understand the problem. No commitment.", color: "#f9a8d4" },
+];
+
 export default function ContactPage() {
-  const channels = [
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
-    { icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with us", href: site.whatsappHref },
-    { icon: LinkedInIcon, label: "LinkedIn", value: "Infrashyom", href: site.social.linkedin },
-    { icon: InstagramIcon, label: "Instagram", value: "@infrashyom", href: site.social.instagram },
+  const ways = [
+    {
+      icon: WhatsAppIcon,
+      label: "WhatsApp",
+      value: "Chat with Uday",
+      note: "The quickest way to reach us",
+      href: `${site.whatsappHref}?text=${encodeURIComponent("Hi Uday, I'd like to talk about a project.")}`,
+      cls: "bg-lime",
+      tilt: "-rotate-1",
+    },
+    { icon: Phone, label: "Call", value: site.phone, note: "Rather talk? Ring us", href: site.phoneHref, cls: "bg-[#7dd3fc]", tilt: "rotate-1" },
+    { icon: Mail, label: "Email", value: site.email, note: "For the detailed version", href: `mailto:${site.email}`, cls: "bg-[#f9a8d4]", tilt: "-rotate-1" },
   ];
   const mapQuery = encodeURIComponent(
     [site.address.street, site.address.locality, site.address.region, site.address.countryCode].filter(Boolean).join(", "),
@@ -33,45 +47,80 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>Let&apos;s build something <span className="accent">together.</span></>}
-        intro="Tell us about your business and what you'd like to improve. We aim to reply to every enquiry within one business day."
+        title={<>Say hi. <span className="accent">Your way.</span></>}
+        intro="WhatsApp, call, email or the form below. Every message reaches Uday, and we reply within one business day."
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
-      <section className="bg-paper py-16 sm:py-24">
-        <div className="container-x grid gap-10 lg:grid-cols-[1.5fr_1fr]">
-          <Suspense fallback={<div className="h-[720px] rounded-3xl border border-ink/[0.08] bg-white" />}>
-            <ContactForm services={services.map(({ slug, title }) => ({ slug, title }))} products={products.map(({ slug, name }) => ({ slug, name }))} />
-          </Suspense>
 
-          <aside className="space-y-6">
-            <div className="rounded-3xl border-[1.5px] border-ink bg-lime p-8 shadow-[6px_6px_0_0_#0a0a0a]">
-              <h2 className="text-xl font-semibold tracking-tight">Reach us directly</h2>
-              <ul className="mt-6 divide-y divide-ink/10">
-                {channels.map(({ icon: Icon, label, value, href }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-4 py-4"
+      {/* pick a way */}
+      <section className="bg-paper pt-14 sm:pt-20">
+        <div className="container-x grid gap-6 md:grid-cols-3">
+          {ways.map(({ icon: Icon, label, value, note, href, cls, tilt }) => (
+            <a
+              key={label}
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={cn(
+                "group relative flex min-w-0 flex-col rounded-[1.75rem] border-[1.5px] border-ink p-6 shadow-[6px_6px_0_0_#0a0a0a] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 sm:p-7",
+                cls,
+                tilt,
+              )}
+            >
+              <span className="flex items-center justify-between">
+                <span className="grid size-12 place-items-center rounded-2xl border-[1.5px] border-ink bg-white">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <ArrowUpRight className="size-6 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+              </span>
+              <span className="mt-8 text-[12px] font-bold uppercase tracking-[0.16em] text-ink/55">{label}</span>
+              <span className="mt-1 truncate font-display text-[clamp(1.3rem,2vw,1.6rem)] font-extrabold tracking-[-0.03em]">{value}</span>
+              <span className="mt-1 text-[14px] text-ink/65">{note}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* the form */}
+      <section className="bg-paper py-16 sm:py-24">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <h2 className="mb-7 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-extrabold leading-none tracking-[-0.045em]">
+              Or tell us <span className="hl">properly.</span>
+            </h2>
+            <Suspense fallback={<div className="h-[720px] rounded-[2rem] border-[1.5px] border-ink bg-white" />}>
+              <ContactForm services={services.map(({ slug, title }) => ({ slug, title }))} products={products.map(({ slug, name }) => ({ slug, name }))} />
+            </Suspense>
+          </div>
+
+          <aside className="space-y-10 lg:pt-[4.5rem]">
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink/45">What happens next</p>
+              <ol className="mt-5 space-y-5">
+                {next.map((s, i) => (
+                  <Reveal as="li" key={s.n} delay={i * 0.06}>
+                    <div
+                      className={cn("flex gap-4 border-[1.5px] border-ink p-5 shadow-[4px_4px_0_0_#0a0a0a]", i % 2 ? "rotate-1" : "-rotate-1")}
+                      style={{ backgroundColor: s.color }}
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white text-ink transition-colors group-hover:bg-ink group-hover:text-lime">
-                        <Icon className="size-4" aria-hidden />
-                      </span>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white font-display text-[17px] font-extrabold">{s.n}</span>
                       <span>
-                        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">{label}</span>
-                        <span className="block text-[15px] font-semibold text-ink">{value}</span>
+                        <span className="block font-display text-[1.2rem] font-extrabold tracking-[-0.03em]">{s.title}</span>
+                        <span className="mt-1 block text-[14px] leading-snug text-ink/75">{s.body}</span>
                       </span>
-                    </a>
-                  </li>
+                    </div>
+                  </Reveal>
                 ))}
-              </ul>
+              </ol>
             </div>
-            <div className="rounded-3xl border border-ink/[0.08] bg-white p-8">
+
+            <div className="rounded-[1.75rem] border-[1.5px] border-ink bg-white p-7">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-5 shrink-0 text-ink/50" aria-hidden />
-                <div>
-                  <h2 className="font-semibold">Office</h2>
-                  <p className="mt-1 text-[15px] text-ink/65">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-lime">
+                  <MapPin className="size-4" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-display text-[1.2rem] font-extrabold tracking-[-0.03em]">Find us in {site.address.locality}</h2>
+                  <p className="mt-1 text-[14px] leading-relaxed text-ink/65">
                     {site.legalName}
                     <br />
                     {site.address.street && (<>{site.address.street}<br /></>)}
@@ -82,22 +131,38 @@ export default function ContactPage() {
                     href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-block text-[14px] font-medium underline underline-offset-4"
+                    className="mt-3 inline-flex items-center gap-1 text-[14px] font-bold underline decoration-lime decoration-[3px] underline-offset-4"
                   >
-                    Open in Google Maps
+                    Open in Google Maps <ArrowUpRight className="size-3.5" aria-hidden />
                   </a>
                 </div>
               </div>
-              <div className="mt-6 flex items-start gap-3 border-t border-ink/[0.07] pt-6">
-                <Clock className="mt-0.5 size-5 shrink-0 text-ink/50" aria-hidden />
-                <p className="text-[15px] text-ink/65">We aim to respond within one business day.</p>
+              <div className="mt-6 border-t-[1.5px] border-dashed border-ink/20 pt-5 text-[14px] text-ink/60">
+                <BhopalClock timeClassName="text-ink" />
+              </div>
+              <div className="mt-5 flex gap-2.5">
+                {[
+                  { icon: LinkedInIcon, label: "LinkedIn", href: site.social.linkedin },
+                  { icon: InstagramIcon, label: "Instagram", href: site.social.instagram },
+                ].map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid size-10 place-items-center rounded-full border-[1.5px] border-ink transition-colors hover:bg-lime"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
               </div>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="border-t border-ink/[0.07] bg-paper py-16 sm:py-24">
+      <section className="border-t-[1.5px] border-ink/10 bg-white py-16 sm:py-24">
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -105,13 +170,13 @@ export default function ContactPage() {
             mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           }}
         />
-        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading
-            eyebrow="FAQ"
-            title={<>Questions we <span className="accent">hear often.</span></>}
-            intro="Still unsure? WhatsApp or call us. Happy to talk it through."
-            className="lg:flex-col lg:items-start"
-          />
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.05em]">
+              Questions we <span className="hl">hear often.</span>
+            </h2>
+            <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-ink/60">Still unsure? WhatsApp or call us. Happy to talk it through.</p>
+          </div>
           <Faq items={faqs} />
         </div>
       </section>

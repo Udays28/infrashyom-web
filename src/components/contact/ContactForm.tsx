@@ -27,10 +27,10 @@ export function ContactForm({ services, products }: { services: { slug: string; 
 
   if (state.status === "success") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-3xl border border-ink/[0.08] bg-white p-10 text-center outline-none sm:p-14">
-        <CheckCircle2 className="mx-auto size-12 text-lime-700" aria-hidden />
-        <h2 className="mt-6 text-2xl font-semibold tracking-tight">Enquiry received</h2>
-        <p className="mx-auto mt-3 max-w-md text-ink/60">{state.message}</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[2rem] border-[1.5px] border-ink bg-lime p-10 text-center shadow-[7px_7px_0_0_#0a0a0a] outline-none sm:p-14">
+        <CheckCircle2 className="mx-auto size-12 text-ink" aria-hidden />
+        <h2 className="mt-6 font-display text-3xl font-extrabold tracking-[-0.04em]">Got it. Uday will reply soon.</h2>
+        <p className="mx-auto mt-3 max-w-md text-ink/70">{state.message}</p>
         <Link href="/work" className="mt-8 inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
           Explore our work meanwhile <ArrowUpRight className="size-4" aria-hidden />
         </Link>
@@ -42,7 +42,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
   const err = state.errors ?? {};
 
   return (
-    <form action={action} noValidate className="relative rounded-3xl border border-ink/[0.08] bg-white p-6 sm:p-10" aria-describedby="form-status">
+    <form action={action} noValidate className="relative rounded-[2rem] border-[1.5px] border-ink bg-white p-6 shadow-[7px_7px_0_0_#0a0a0a] sm:p-10" aria-describedby="form-status">
       {/* honeypot */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
@@ -51,12 +51,12 @@ export function ContactForm({ services, products }: { services: { slug: string; 
       </div>
 
       <fieldset className="mb-8">
-        <legend className="text-sm font-medium text-ink/70">I&apos;d like to…</legend>
+        <legend className="text-[15px] font-bold">I&apos;d like to…</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {Object.entries(enquiryTypes).map(([k, label]) => (
             <label key={k} className="cursor-pointer">
               <input type="radio" name="type" value={k} defaultChecked={v("type", type) === k} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-ink/12 px-4 py-2 text-[14px] text-ink/70 transition-all peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-lime-600">
+              <span className="inline-block rounded-full border-[1.5px] border-ink px-4 py-2 text-[14px] font-semibold transition-all hover:bg-lime peer-checked:bg-ink peer-checked:text-lime peer-focus-visible:ring-2 peer-focus-visible:ring-lime-600">
                 {label}
               </span>
             </label>
@@ -148,7 +148,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
       <button
         type="submit"
         disabled={pending}
-        className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[15px] font-medium text-white transition-colors hover:bg-ink-700 disabled:opacity-60 sm:w-auto"
+        className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-ink bg-lime px-7 py-4 text-[15px] font-bold text-ink shadow-[4px_4px_0_0_#0a0a0a] transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"
       >
         {pending ? (
           <>
@@ -156,7 +156,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
           </>
         ) : (
           <>
-            Send enquiry <ArrowUpRight className="size-4 text-lime transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+            Send it to Uday <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </>
         )}
       </button>
@@ -166,13 +166,13 @@ export function ContactForm({ services, products }: { services: { slug: string; 
 
 const inputCls = (invalid: boolean) =>
   cn(
-    "mt-2 block w-full rounded-xl border bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:bg-white focus:outline-none focus:ring-2",
-    invalid ? "border-red-400 focus:ring-red-300" : "border-ink/10 focus:border-ink/30 focus:ring-lime-600/40",
+    "mt-2 block w-full rounded-xl border-[1.5px] bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-ink/35 transition-colors focus:bg-white focus:outline-none focus:ring-2",
+    invalid ? "border-red-400 focus:ring-red-300" : "border-ink/15 focus:border-ink focus:ring-lime",
   );
 
 function Label({ htmlFor, required, children }: { htmlFor: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="text-sm font-medium text-ink/80">
+    <label htmlFor={htmlFor} className="text-[14px] font-semibold text-ink/85">
       {children}
       {required && <span className="text-red-600" aria-hidden> *</span>}
     </label>
