@@ -97,7 +97,7 @@ export function ServicePicker() {
                 className={cn(
                   "group flex shrink-0 snap-start items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3.5 text-left text-[15px] font-semibold transition-all duration-300 max-lg:max-w-[260px] sm:text-[16px] lg:px-5 lg:py-4",
                   on
-                    ? "border-ink bg-ink text-white shadow-[4px_4px_0_0_#c6ff00] lg:translate-x-2"
+                    ? "border-ink bg-ink text-white shadow-[4px_4px_0_0_#ff8a3d] lg:translate-x-2"
                     : "border-ink/10 bg-white text-ink hover:border-ink",
                 )}
               >
@@ -153,7 +153,7 @@ export function ServicePicker() {
             Kuch aur hai?{" "}
             <Link
               href="/contact"
-              className="font-semibold text-ink underline decoration-lime decoration-[3px] underline-offset-4"
+              className="font-semibold text-ink underline decoration-tangerine decoration-[3px] underline-offset-4"
             >
               Bata do
             </Link>{" "}
@@ -167,12 +167,26 @@ export function ServicePicker() {
         role="tabpanel"
         id={`${id}-panel`}
         aria-labelledby={`${id}-tab-${active}`}
-        className="relative overflow-hidden rounded-[2rem] border-[1.5px] border-ink bg-lime p-6 shadow-[6px_6px_0_0_#0a0a0a] sm:p-9 lg:flex lg:min-h-[540px] lg:flex-col"
+        className="relative overflow-hidden rounded-[2rem] border-[1.5px] border-ink bg-lime p-6 shadow-[8px_8px_0_0_#ff8a3d] sm:p-9 lg:flex lg:min-h-[540px] lg:flex-col"
       >
         <div
           aria-hidden
           className="dots absolute -right-2 top-4 size-28 text-ink/20"
         />
+        <div
+          aria-hidden
+          className="absolute -bottom-20 -right-16 size-52 rounded-full border-[1.5px] border-ink bg-tangerine max-sm:hidden"
+        />
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className="absolute bottom-24 right-8 size-7 rotate-12 text-ink max-sm:hidden"
+        >
+          <path
+            d="M12 1.5 L14 10 L22.5 12 L14 14 L12 22.5 L10 14 L1.5 12 L10 10 Z"
+            fill="currentColor"
+          />
+        </svg>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={s.slug}
@@ -183,10 +197,10 @@ export function ServicePicker() {
             className="relative flex flex-1 flex-col"
           >
             <div className="flex items-start justify-between gap-4">
-              <span className="inline-flex -rotate-3 rounded-full bg-ink px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-lime">
+              <span className="inline-flex -rotate-3 rounded-full border-[1.5px] border-ink bg-tangerine px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-ink">
                 The fix
               </span>
-              <span className="grid size-16 shrink-0 rotate-6 place-items-center rounded-2xl border-[1.5px] border-ink bg-white shadow-[3px_3px_0_0_#0a0a0a] sm:size-20">
+              <span className="grid size-16 shrink-0 rotate-6 place-items-center rounded-2xl border-[1.5px] border-ink bg-tangerine shadow-[3px_3px_0_0_#0a0a0a] sm:size-20">
                 <Icon
                   className="size-7 sm:size-9"
                   strokeWidth={1.75}
@@ -228,7 +242,7 @@ export function ServicePicker() {
                   <Link
                     key={p.href}
                     href={p.href}
-                    className="rounded-full border-[1.5px] border-ink/25 bg-white/60 px-3 py-1 text-[13px] font-semibold transition-colors hover:border-ink hover:bg-white"
+                    className="rounded-full border-[1.5px] border-ink/25 bg-white/60 px-3 py-1 text-[13px] font-semibold transition-colors hover:border-ink hover:bg-tangerine"
                   >
                     {p.name}
                   </Link>
