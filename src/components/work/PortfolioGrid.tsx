@@ -35,7 +35,7 @@ export function PortfolioGrid({ projects, products, filters }: { projects: Proje
 
   return (
     <div>
-      <div role="group" aria-label="Filter by industry" className="-mx-5 flex max-w-[calc(100%+2.5rem)] gap-1.5 overflow-x-auto rounded-full px-5 [scrollbar-width:none] sm:mx-0 sm:max-w-full sm:flex-wrap md:inline-flex md:border md:border-ink/[0.08] md:bg-white/70 md:p-1.5 md:backdrop-blur">
+      <div role="group" aria-label="Filter by industry" className="-mx-5 flex max-w-[calc(100%+2.5rem)] gap-1.5 overflow-x-auto rounded-full px-5 [scrollbar-width:none] sm:mx-0 sm:max-w-full sm:flex-wrap md:inline-flex md:border md:border-ink/[0.08] md:bg-white md:p-1.5">
         {(["All", ...available] as const).map((f) => {
           const count = f === "All" ? items.length : items.filter((i) => i.filters.includes(f)).length;
           const on = active === f;
@@ -83,7 +83,7 @@ export function PortfolioGrid({ projects, products, filters }: { projects: Proje
               {item.kind === "project" ? (
                 <ProjectCard project={item.project} />
               ) : (
-                <Link href={`/products/${item.product.slug}`} className="group block" data-cursor="View" aria-label={`${item.product.name} — view product`}>
+                <Link href={`/products/${item.product.slug}`} className="group block" aria-label={`${item.product.name} — view product`}>
                   <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink">
                     <div className="absolute inset-x-8 bottom-0 top-10 transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]">
                       <ProductMockup kind={item.product.mockup} compact className="h-full rounded-b-none" />

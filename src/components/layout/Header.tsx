@@ -37,7 +37,7 @@ export function Header() {
     <header
       className={cn(
         "dark-surface fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out-expo",
-        scrolled || open ? "bg-ink/85 backdrop-blur-xl border-b border-white/[0.06]" : "bg-transparent border-b border-transparent",
+        scrolled || open ? "bg-ink border-b border-white/[0.06]" : "bg-transparent border-b border-transparent",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">

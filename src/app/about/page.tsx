@@ -6,7 +6,6 @@ import { FounderFeature } from "@/components/sections/FounderFeature";
 import { team, values, engagementModels, faqs } from "@/content/company";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { Faq } from "@/components/sections/Faq";
-import { Tilt } from "@/components/motion/Tilt";
 import Image from "next/image";
 import { Target, ShieldCheck, Users, Infinity as InfinityIcon } from "lucide-react";
 import { ProductMockup } from "@/components/mockups/ProductMockup";
@@ -134,13 +133,11 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {engagementModels.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.08} className="h-full">
-                <Tilt max={6} className="h-full rounded-3xl">
                   <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-ink-800 p-8">
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-lime">Best for · {m.best}</span>
                     <h3 className="mt-6 text-2xl font-semibold tracking-tight">{m.title}</h3>
                     <p className="mt-3 flex-1 text-[15px] leading-relaxed text-white/60">{m.body}</p>
                   </div>
-                </Tilt>
               </Reveal>
             ))}
           </div>

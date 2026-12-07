@@ -8,8 +8,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
-import { Cursor } from "@/components/motion/Cursor";
-import { Preloader } from "@/components/motion/Preloader";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
@@ -95,18 +93,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
-        {/* Skip the intro loader for returning visitors before first paint */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('ish-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-seen')}catch(e){}`,
-          }}
-        />
         <JsonLd data={orgSchema} />
         <SmoothScroll />
         <ScrollProgress />
-        <Preloader />
-        <Cursor />
-        <div aria-hidden className="grain" />
         <Header />
         <main id="main" className="flex-1">
           {children}

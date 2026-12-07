@@ -69,7 +69,7 @@ export function ProductShowcase({ products }: { products: Product[] }) {
       </div>
 
       <div className="relative">
-        <div className="absolute inset-x-10 -bottom-10 top-10 rounded-full bg-lime/10 blur-[90px]" aria-hidden />
+        <div className="absolute inset-x-10 -bottom-10 top-10 bg-radial from-lime/10 to-transparent to-70%" aria-hidden />
         <AnimatePresence mode="wait">
           <motion.div
             key={p.slug}

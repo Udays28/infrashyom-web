@@ -9,7 +9,6 @@ import { PinnedProcess } from "@/components/sections/PinnedProcess";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { Faq } from "@/components/sections/Faq";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { JsonLd } from "@/components/JsonLd";
 import { IndustryCards } from "@/components/sections/IndustryCards";
 import { ServiceArt } from "@/components/graphics/ServiceArt";
@@ -53,11 +52,11 @@ export default function Home() {
       {/* ───────────────────────── HERO ───────────────────────── */}
       <section className="dark-surface relative overflow-hidden bg-ink text-white">
         <div className="grid-lines mask-fade-b absolute inset-0" aria-hidden />
-        <div className="absolute -top-64 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 rounded-full bg-lime/[0.09] blur-[160px]" aria-hidden />
+        <div className="absolute -top-64 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 bg-radial from-lime/[0.09] to-transparent to-70%" aria-hidden />
         <div className="container-x relative pb-24 pt-36 sm:pt-44">
           <div className="mx-auto max-w-5xl text-center">
             <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-white/70 backdrop-blur">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-white/70">
                 <span className="whitespace-nowrap rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink">119+ projects</span>
                 Software engineering for growing businesses
               </p>
@@ -79,14 +78,10 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.7}>
               <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Magnetic>
-                  <Button href="/contact">Let&apos;s discuss your project</Button>
-                </Magnetic>
-                <Magnetic>
-                  <Button href="/work" variant="outline-light">
-                    Explore our work
-                  </Button>
-                </Magnetic>
+                <Button href="/contact">Let&apos;s discuss your project</Button>
+                <Button href="/work" variant="outline-light">
+                  Explore our work
+                </Button>
               </div>
             </Reveal>
           </div>

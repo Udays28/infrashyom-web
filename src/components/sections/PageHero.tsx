@@ -24,7 +24,7 @@ export function PageHero({
     <section className="dark-surface relative overflow-hidden bg-ink pb-20 pt-36 text-white sm:pt-44">
       <div className="grid-lines mask-radial absolute inset-0" aria-hidden />
       <div
-        className="absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-lime/[0.07] blur-[120px]"
+        className="absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 bg-radial from-lime/[0.07] to-transparent to-70%"
         aria-hidden
       />
       <JsonLd

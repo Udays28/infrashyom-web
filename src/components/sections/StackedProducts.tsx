@@ -26,12 +26,10 @@ function Card({ p, i, n, progress }: { p: Product; i: number; n: number; progres
   const reduce = useReducedMotion() || !desktop;
   const target = 1 - (n - i - 1) * 0.05;
   const scale = useTransform(progress, [i / n, 1], [1, target]);
-  const brightness = useTransform(progress, [i / n, 1], [1, 1 - (n - i - 1) * 0.18]);
-  const filter = useTransform(brightness, (b) => `brightness(${b})`);
   return (
     <div className="relative flex items-start justify-center pb-6 lg:sticky lg:top-28 lg:min-h-[78vh] lg:pb-10" style={{ zIndex: i + 1 }}>
       <motion.article
-        style={reduce ? undefined : { scale, filter, top: i * 24 }}
+        style={reduce ? undefined : { scale, top: i * 24 }}
         className="relative w-full origin-top overflow-hidden rounded-[2rem] border border-white/10 bg-ink-800 text-white shadow-[0_-30px_80px_-30px_rgba(0,0,0,0.8)]"
       >
         <div className="grid-lines absolute inset-0 opacity-50" aria-hidden />

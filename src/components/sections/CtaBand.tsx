@@ -19,7 +19,7 @@ export function CtaBand({
         <Reveal>
           <div className="dark-surface relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-white sm:px-14 sm:py-20">
             <div className="grid-lines mask-radial absolute inset-0 opacity-70" aria-hidden />
-            <div className="absolute -right-24 -top-24 size-80 rounded-full bg-lime/20 blur-[100px]" aria-hidden />
+            <div className="absolute -right-24 -top-24 size-80 bg-radial from-lime/20 to-transparent to-70%" aria-hidden />
             <div className="relative grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
               <div>
                 <h2 className="text-h2 font-semibold text-balance">{title}</h2>

@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <Button href="#how-it-works" variant="outline-light" arrow={false}>How it works</Button>
         </div>
         <Reveal delay={0.15} y={40} className="relative mt-16">
-          <div className="absolute inset-x-20 -bottom-10 top-20 rounded-full bg-lime/10 blur-[100px]" aria-hidden />
+          <div className="absolute inset-x-20 -bottom-10 top-20 bg-radial from-lime/10 to-transparent to-70%" aria-hidden />
           <ProductMockup kind={p.mockup} className="relative mx-auto max-w-4xl" />
           <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-white/30">Illustrative interface · sample data</p>
         </Reveal>

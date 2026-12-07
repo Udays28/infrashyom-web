@@ -9,7 +9,7 @@ export function ProjectCard({ project, className, priority }: { project: Project
   return (
     <Link
       href={`/work/${project.slug}`}
-      data-cursor="View"
+     
       className={cn("group block focus-visible:outline-offset-4", className)}
       aria-label={`${project.name} — view case study`}
     >
