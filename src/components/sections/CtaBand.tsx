@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { WhatsAppIcon } from "@/components/ui/Icons";
+import { UdayChat } from "@/components/sections/UdayChat";
 import { site } from "@/content/site";
 
-/** Closing lime band: one big friendly line and the three ways to reach us. */
+/** Closing lime band: a big friendly line, and a chat with Uday that opens WhatsApp. */
 export function CtaBand({
   title = "Chalo, baat karte hain.",
   body = "Tell us what's slowing your business down. We reply within one business day. No sales pressure.",
@@ -17,42 +17,39 @@ export function CtaBand({
   formLabel?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-lime py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-lime py-20 sm:py-24">
       <div aria-hidden className="dots absolute -left-6 top-8 h-32 w-48 text-ink/20" />
       <div aria-hidden className="dots absolute -right-4 bottom-8 h-40 w-40 text-ink/20" />
-      <div className="container-x relative text-center">
+      <div className="container-x relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <Reveal>
-          <h2 className="mx-auto max-w-4xl text-[clamp(2.4rem,6.4vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance">{title}</h2>
-          <p className="mx-auto mt-6 max-w-xl text-[18px] leading-relaxed text-ink/75">{body}</p>
+          <h2 className="max-w-2xl text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance">{title}</h2>
+          <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-ink/75">{body}</p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-5 py-3 text-[15px] font-semibold transition-transform hover:-translate-y-0.5"
+            >
+              <Phone className="size-4" aria-hidden /> {site.phone}
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-5 py-3 text-[15px] font-semibold transition-transform hover:-translate-y-0.5"
+            >
+              <Mail className="size-4" aria-hidden /> {site.email}
+            </a>
+          </div>
+          <p className="mt-6 text-[15px] text-ink/65">
+            Prefer a form?{" "}
+            <Link href={formHref} className="group inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-4">
+              {formLabel} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </p>
         </Reveal>
-        <Reveal delay={0.08} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={site.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-[16px] font-semibold text-white transition-transform hover:-translate-y-0.5"
-          >
-            <WhatsAppIcon className="size-4" /> WhatsApp us
-          </a>
-          <a
-            href={site.phoneHref}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-6 py-[14px] text-[16px] font-semibold transition-transform hover:-translate-y-0.5"
-          >
-            <Phone className="size-4" aria-hidden /> {site.phone}
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-6 py-[14px] text-[16px] font-semibold transition-transform hover:-translate-y-0.5"
-          >
-            <Mail className="size-4" aria-hidden /> {site.email}
-          </a>
+
+        <Reveal delay={0.1}>
+          <UdayChat />
         </Reveal>
-        <p className="mt-8 text-[14px] text-ink/60">
-          Prefer a form?{" "}
-          <Link href={formHref} className="font-semibold underline underline-offset-4">
-            {formLabel}
-          </Link>
-        </p>
       </div>
     </section>
   );
