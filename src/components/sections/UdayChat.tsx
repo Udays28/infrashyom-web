@@ -25,7 +25,7 @@ export function UdayChat() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[440px] pt-24">
+    <div data-hide-wa className="relative mx-auto w-full max-w-[440px] pt-24">
       {/* Uday, peeking over the card */}
       <div aria-hidden className="absolute left-1/2 top-0 h-[150px] w-[190px] -translate-x-1/2 overflow-hidden">
         <div className="absolute inset-x-3 bottom-0 top-8 rounded-t-full border-[1.5px] border-b-0 border-ink bg-white" />
