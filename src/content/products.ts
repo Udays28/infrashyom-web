@@ -28,7 +28,7 @@ export const products: Product[] = [
     category: "Order Management System",
     tagline: "Every order, every status, one place.",
     summary:
-      "A centralised order management platform that brings order intake, processing and status tracking into a single operational view — replacing scattered spreadsheets and follow-up calls.",
+      "A centralised order management platform that brings order intake, processing and status tracking into a single operational view, replacing scattered spreadsheets and follow-up calls.",
     problem: {
       title: "When orders live in spreadsheets, no one sees the whole picture",
       points: [
@@ -72,18 +72,18 @@ export const products: Product[] = [
     category: "Sales & Delivery Management",
     tagline: "From the sales desk to the customer's door.",
     summary:
-      "A connected platform that coordinates sales teams, delivery teams, logistics partners and customers — with NimbusPost integration for shipping and tracking.",
+      "A connected platform that coordinates sales teams, delivery teams, logistics partners and customers, with NimbusPost integration for shipping and tracking.",
     problem: {
       title: "Sales and delivery teams work in different worlds",
       points: [
-        "Sales closes an order, then delivery hears about it late — or not at all",
+        "Sales closes an order, then delivery hears about it late, or not at all",
         "Shipment details are copied manually into courier portals",
         "Customers call to ask where their order is",
         "Management cannot see the order-to-delivery journey end to end",
       ],
     },
     solution:
-      "Trackify connects every stage of the order-to-delivery process. Sales teams log and manage orders, delivery teams receive what they need automatically, shipping is coordinated through NimbusPost, and everyone — including management — can follow each order to completion.",
+      "Trackify connects every stage of the order-to-delivery process. Sales teams log and manage orders, delivery teams receive what they need automatically, shipping is coordinated through NimbusPost, and everyone, including management, can follow each order to completion.",
     workflow: [
       { step: "Sales", detail: "The sales team receives and manages customer orders." },
       { step: "Operations", detail: "Orders flow into the operational workflow for fulfilment." },
@@ -118,7 +118,7 @@ export const products: Product[] = [
     category: "Vendor & Financial Operations",
     tagline: "Vendor operations and finances, finally in sync.",
     summary:
-      "A vendor management and financial operations platform built for a fashion business — importing business data from Google Sheets and managing vendors, orders, invoices and payments centrally.",
+      "A vendor management and financial operations platform built for a fashion business, importing business data from Google Sheets and managing vendors, orders, invoices and payments centrally.",
     problem: {
       title: "Vendor finances scattered across sheets and chats",
       points: [
@@ -148,7 +148,7 @@ export const products: Product[] = [
     benefits: [
       "Clear view of vendor balances",
       "Hours of manual invoicing saved",
-      "Keeps the Google Sheets habit — removes the chaos",
+      "Keeps the Google Sheets habit, removes the chaos",
       "Built around the realities of fashion & retail",
     ],
     integrations: [{ name: "Google Sheets", note: "Business data import" }],
@@ -163,7 +163,7 @@ export const products: Product[] = [
     category: "Sports Management Platform",
     tagline: "Run leagues, not spreadsheets.",
     summary:
-      "A sports management platform for organisations, academies and tournament organisers — bringing teams, players, fixtures and administration into one system.",
+      "A sports management platform for organisations, academies and tournament organisers, bringing teams, players, fixtures and administration into one system.",
     problem: {
       title: "Sports administration is still run on paper and group chats",
       points: [

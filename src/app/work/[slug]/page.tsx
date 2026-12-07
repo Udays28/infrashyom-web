@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.name} — Case Study`, description: p.summary, path: `/work/${p.slug}` });
+  return pageMeta({ title: `${p.name}: Case Study`, description: p.summary, path: `/work/${p.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
-          name: `${p.name} — case study`,
+          name: `${p.name} case study`,
           about: p.overview,
           url: `${site.url}/work/${p.slug}`,
           creator: { "@id": `${site.url}/#organization` },

@@ -90,10 +90,10 @@ export function ShopifyResults() {
               Ding! Ding! <span className="hl">Ding!</span>
             </h2>
             <p className="mt-5 max-w-md text-[clamp(1.2rem,2vw,1.5rem)] font-bold leading-snug tracking-[-0.02em]">
-              That&apos;s the sound of a Shopify store we built — over 10,000 times, in under a year.
+              That&apos;s the sound of a Shopify store we built. Over 10,000 times, in under a year.
             </p>
             <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-ink/75">
-              A pretty store isn&apos;t the goal — orders are. We design around how your customers buy, then set up shipping, payments and
+              A pretty store isn&apos;t the goal. Orders are. We design around how your customers buy, then set up shipping, payments and
               stock so the growth doesn&apos;t break anything.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">

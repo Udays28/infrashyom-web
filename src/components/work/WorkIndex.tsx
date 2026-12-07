@@ -47,11 +47,11 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               <span className="hidden font-mono text-[12px] text-white/35 lg:block">{String(i + 1).padStart(2, "0")}</span>
               <span className="min-w-0">
                 <span className="block truncate text-xl font-medium tracking-[-0.02em] text-white transition-transform duration-500 ease-out-expo sm:text-2xl lg:text-[2rem] lg:group-hover:translate-x-2">
-                  {p.name.split(" — ")[0]}
+                  {p.name.split(" · ")[0]}
                 </span>
-                <span className="mt-1 block text-[13px] text-white/45 lg:hidden">{p.industry.split(" — ")[0]}</span>
+                <span className="mt-1 block text-[13px] text-white/45 lg:hidden">{p.industry.split(" · ")[0]}</span>
               </span>
-              <span className="hidden text-[14px] text-white/50 lg:block">{p.industry.split(" — ")[0]}</span>
+              <span className="hidden text-[14px] text-white/50 lg:block">{p.industry.split(" · ")[0]}</span>
               <span className="hidden truncate text-[14px] text-white/40 lg:block">{p.platform}</span>
               <span className="grid size-10 place-items-center rounded-full border border-white/15 text-white/60 transition-colors duration-300 group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
                 <ArrowUpRight className="size-4" aria-hidden />

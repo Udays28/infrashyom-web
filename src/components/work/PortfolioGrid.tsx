@@ -83,7 +83,7 @@ export function PortfolioGrid({ projects, products, filters }: { projects: Proje
               {item.kind === "project" ? (
                 <ProjectCard project={item.project} />
               ) : (
-                <Link href={`/products/${item.product.slug}`} className="group block" aria-label={`${item.product.name} — view product`}>
+                <Link href={`/products/${item.product.slug}`} className="group block" aria-label={`View product: ${item.product.name}`}>
                   <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink">
                     <div className="absolute inset-x-8 bottom-0 top-10 transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]">
                       <ProductMockup kind={item.product.mockup} compact className="h-full rounded-b-none" />

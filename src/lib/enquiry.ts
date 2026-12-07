@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const budgets = ["Not sure yet", "Under ₹1 lakh", "₹1–3 lakh", "₹3–10 lakh", "₹10 lakh+"] as const;
+export const budgets = ["Not sure yet", "Under ₹1 lakh", "₹1 to 3 lakh", "₹3 to 10 lakh", "₹10 lakh+"] as const;
 
 export const enquiryTypes = {
   project: "Discuss a project",

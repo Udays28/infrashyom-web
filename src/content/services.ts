@@ -25,7 +25,7 @@ export const services: Service[] = [
     icon: "code",
     title: "Custom Software Development",
     short:
-      "Business management systems built around how your team actually works — orders, vendors, deliveries, bookings.",
+      "Business management systems built around how your team actually works: orders, vendors, deliveries, bookings.",
     intro:
       "Most growing businesses run on a patchwork of spreadsheets, phone calls and WhatsApp groups. We replace that patchwork with software designed around your workflow: one system, clear roles, live status, and reports you can trust.",
     problems: [
@@ -44,7 +44,7 @@ export const services: Service[] = [
       "One source of truth for the whole operation",
       "Fewer manual errors and faster turnaround",
       "Software that scales with headcount and order volume",
-      "You own the system — no per-seat SaaS lock-in",
+      "You own the system, with no per-seat SaaS lock-in",
     ],
     tech: ["React", "Next.js", "Node.js", "REST APIs", "Google Sheets API", "Role-based access"],
     proof: [
@@ -61,7 +61,7 @@ export const services: Service[] = [
     short:
       "Fast, search-friendly corporate websites and web apps that turn visitors into enquiries, bookings and customers.",
     intro:
-      "A website is often the first conversation a customer has with your business. We design and build sites that load fast, rank well, and make the next step — booking, enquiring, buying — obvious.",
+      "A website is often the first conversation a customer has with your business. We design and build sites that load fast, rank well, and make the next step (booking, enquiring, buying) obvious.",
     problems: [
       "An outdated site that does not reflect the quality of your work",
       "Visitors who cannot find services, doctors, products or contact details quickly",
@@ -95,7 +95,7 @@ export const services: Service[] = [
     short:
       "Online stores that are easy to browse, simple to buy from, and straightforward for you to run.",
     intro:
-      "From homemade food brands to B2B packaging and corporate gifting, we set up stores that present products well and make checkout effortless — on platforms your team can manage day to day.",
+      "From homemade food brands to B2B packaging and corporate gifting, we set up stores that present products well and make checkout effortless, on platforms your team can manage day to day.",
     problems: [
       "Selling only through social media DMs and WhatsApp",
       "A store that looks generic and does not build trust",
@@ -127,7 +127,7 @@ export const services: Service[] = [
     icon: "workflow",
     title: "Digital Transformation & Automation",
     short:
-      "Move core operations from manual processes to connected digital workflows — step by step, without disruption.",
+      "Move core operations from manual processes to connected digital workflows, step by step, without disruption.",
     intro:
       "Transformation does not have to mean a risky big-bang rollout. We map how work moves through your business today, find the bottlenecks that cost the most, and digitise them in focused, measurable phases.",
     problems: [
@@ -138,7 +138,7 @@ export const services: Service[] = [
     ],
     deliverables: [
       { title: "Process mapping", body: "Document how orders, approvals and information actually flow today." },
-      { title: "Business process automation", body: "Automate repetitive steps — data entry, notifications, document generation." },
+      { title: "Business process automation", body: "Automate repetitive steps like data entry, notifications and document generation." },
       { title: "System integration", body: "Connect logistics, accounting, sheets and internal tools into one flow." },
       { title: "Phased rollout & training", body: "Introduce change gradually so teams adopt it, not resist it." },
     ],
@@ -183,7 +183,7 @@ export const services: Service[] = [
     icon: "compass",
     title: "Technology Consulting",
     short:
-      "Practical advice on what to build, what to buy, and how to architect it — before you spend on development.",
+      "Practical advice on what to build, what to buy, and how to architect it, before you spend on development.",
     intro:
       "Choosing the wrong platform or architecture is expensive to undo. We help founders and operators make clear technology decisions grounded in their business goals and budget.",
     problems: [

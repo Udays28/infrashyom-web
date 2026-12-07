@@ -22,7 +22,7 @@ export function ProjectCard({
       href={`/work/${project.slug}`}
      
       className={cn("group block focus-visible:outline-offset-4", className)}
-      aria-label={`${project.name} — view case study`}
+      aria-label={`View case study: ${project.name}`}
     >
       <div className={cn("relative aspect-[16/11] overflow-hidden rounded-2xl", dark ? "bg-white/[0.04] ring-1 ring-white/10" : "bg-ink/[0.04] ring-1 ring-ink/[0.06]")}>
         <Image
@@ -36,9 +36,9 @@ export function ProjectCard({
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div className="min-w-0">
-          <h3 className="text-xl font-semibold tracking-[-0.02em]">{project.name.split(" — ")[0]}</h3>
+          <h3 className="text-xl font-semibold tracking-[-0.02em]">{project.name.split(" · ")[0]}</h3>
           <p className={cn("mt-1 text-[14px]", dark ? "text-white/50" : "text-ink/50")}>
-            {project.industry.split(" — ")[0]} · {project.platform}
+            {project.industry.split(" · ")[0]} · {project.platform}
           </p>
         </div>
         <ArrowUpRight

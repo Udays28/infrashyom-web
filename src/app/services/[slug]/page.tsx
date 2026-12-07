@@ -154,7 +154,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </ul>
             ) : (
               <p className="mt-6 text-[15px] text-ink/60">
-                Ask us for relevant examples — <Link href="/contact" className="underline underline-offset-4">get in touch</Link>.
+                Ask us for relevant examples: <Link href="/contact" className="underline underline-offset-4">get in touch</Link>.
               </p>
             )}
           </Reveal>

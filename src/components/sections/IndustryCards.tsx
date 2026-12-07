@@ -17,7 +17,7 @@ export function IndustryCards() {
       {industries.map((ind, i) => {
         const Icon = iconMap[ind.icon];
         const names = ind.proof
-          .map((p) => (p.kind === "work" ? getProject(p.slug)?.name.split(" — ")[0].replace(" Mother & Cardiac Care", "") : getProduct(p.slug)?.name))
+          .map((p) => (p.kind === "work" ? getProject(p.slug)?.name.split(" · ")[0].replace(" Mother & Cardiac Care", "") : getProduct(p.slug)?.name))
           .filter(Boolean)
           .join(" · ");
         const featured = i === 0;

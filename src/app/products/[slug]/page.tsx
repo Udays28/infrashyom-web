@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.name} — ${p.category}`, description: p.summary, path: `/products/${p.slug}` });
+  return pageMeta({ title: `${p.name}: ${p.category}`, description: p.summary, path: `/products/${p.slug}` });
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -153,7 +153,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           {!p.featuresConfirmed && (
             <p className="mt-8 flex items-start gap-2 text-[13px] text-ink/40">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-              Capabilities describe the product&apos;s scope. Exact configuration varies by deployment — request a walkthrough to see it live.
+              Capabilities describe the product&apos;s scope. Exact configuration varies by deployment. Request a walkthrough to see it live.
             </p>
           )}
         </div>

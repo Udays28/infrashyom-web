@@ -19,7 +19,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   delete values.consent;
 
   // Honeypot — bots fill hidden fields. Pretend success.
-  if (raw.website) return { status: "success", message: "Thank you — we'll be in touch shortly." };
+  if (raw.website) return { status: "success", message: "Thank you, we'll be in touch shortly." };
 
   const parsed = enquirySchema.safeParse(raw);
   if (!parsed.success) {
@@ -60,7 +60,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (!res.ok || !body?.ok) {
       if (body?.error === "rate_limited") {
-        return { status: "error", message: "We've received several messages from you already — we'll be in touch soon.", values };
+        return { status: "error", message: "We've received several messages from you already. We'll be in touch soon.", values };
       }
       throw new Error(body?.error || `HTTP ${res.status}`);
     }

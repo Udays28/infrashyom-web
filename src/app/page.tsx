@@ -16,9 +16,9 @@ import { ServicePicker } from "@/components/sections/ServicePicker";
 import { site } from "@/content/site";
 
 const steps = [
-  { icon: MessageCircle, title: "Talk", body: "Tell us how things run today — on a call, on WhatsApp, or over chai." },
+  { icon: MessageCircle, title: "Talk", body: "Tell us how things run today. On a call, on WhatsApp, or over chai." },
   { icon: Hammer, title: "Build", body: "We build in small pieces and show you working software every week." },
-  { icon: TrendingUp, title: "Grow", body: "After launch we stay on — fixes, improvements and new features." },
+  { icon: TrendingUp, title: "Grow", body: "After launch we stay on for fixes, improvements and new features." },
 ];
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
               <h1 className="mt-7 text-[clamp(3rem,7vw,6.2rem)] font-extrabold leading-[0.92] tracking-[-0.05em]">
                 Excel se <span className="hl">chhutkara.</span>
                 <span className="mt-4 block text-[0.48em] font-bold leading-[1.05] tracking-[-0.035em] text-ink/85">
-                  Software that runs your business — so you don&apos;t have to chase it.
+                  Software that runs your business, so you don&apos;t have to chase it.
                 </span>
               </h1>
             </Reveal>
@@ -46,7 +46,7 @@ export default function Home() {
                 <span className="relative mr-2 inline-block size-9 -translate-y-0.5 overflow-hidden rounded-full border-[1.5px] border-ink bg-lime align-middle lg:hidden">
                   <Image src="/team/uday-sharma-cutout.webp" alt="" fill sizes="36px" className="object-cover object-top" />
                 </span>
-                Hi, I&apos;m Uday. My team and I build custom software, websites and Shopify stores for growing businesses — so
+                Hi, I&apos;m Uday. My team and I build custom software, websites and Shopify stores for growing businesses, so
                 the work runs on a system, not on your phone.
               </p>
             </Reveal>
@@ -122,7 +122,7 @@ export default function Home() {
             >
               See all our work <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
-            <p className="text-[12px] text-ink/40">Chats are illustrative — the projects and live sites are real.</p>
+            <p className="text-[12px] text-ink/40">Chats are illustrative. The projects and live sites are real.</p>
           </div>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function Home() {
               <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.045em]">
                 What&apos;s your <span className="hl">headache?</span>
               </h2>
-              <p className="mt-4 text-[17px] text-ink/60">Pick one — we&apos;ll show you how we fix it.</p>
+              <p className="mt-4 text-[17px] text-ink/60">Pick one and we&apos;ll show you how we fix it.</p>
             </div>
             <Link href="/services" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline">
               All services <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -153,7 +153,7 @@ export default function Home() {
         <div className="container-x">
           <Reveal className="mx-auto max-w-4xl text-center">
             <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.045em] text-balance">
-              How it works — <span className="hl">no jargon.</span>
+              How it works, <span className="hl">no jargon.</span>
             </h2>
           </Reveal>
           <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">

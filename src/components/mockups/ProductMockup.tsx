@@ -235,8 +235,8 @@ function Sports() {
       <Kpis items={[{ label: "Teams", value: "16" }, { label: "Players", value: "240" }, { label: "Matches", value: "31", tone: "lime" }]} />
       <div className="mb-4 grid grid-cols-2 gap-2">
         {[
-          ["Team A", "Team B", "2 – 1", "Final"],
-          ["Team C", "Team D", "0 – 0", "Live"],
+          ["Team A", "Team B", "2 : 1", "Final"],
+          ["Team C", "Team D", "0 : 0", "Live"],
         ].map(([a, b, s, st]) => (
           <div key={a} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5">
             <div className="flex items-center justify-between text-[9px] text-white/40">

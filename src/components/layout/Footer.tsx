@@ -28,7 +28,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo tone="light" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/55">
-              We build the software businesses run on — operations platforms, web applications and online stores, engineered in India for clients everywhere.
+              We build the software businesses run on: operations platforms, web applications and online stores, engineered in India for clients everywhere.
             </p>
             <ul className="mt-8 flex gap-2">
               {socials.map(({ label, href, Icon }) => (

@@ -15,7 +15,7 @@ import { pageMeta } from "@/lib/seo";
 const valueIcons = [Target, ShieldCheck, Users, InfinityIcon];
 
 export const metadata = pageMeta({
-  title: "About Infrashyom — Software Engineering Company in Indore",
+  title: "About Infrashyom: Software Engineering Company in Indore",
   description:
     "Infrashyom Nexus Pvt. Ltd. is a software engineering company in Indore, India, building operations software, web platforms and e-commerce for growing businesses.",
   path: "/about",
@@ -39,7 +39,7 @@ export default function AboutPage() {
             <p className="eyebrow text-lime-700"><span className="size-1.5 rounded-full bg-lime-600" /> Our story</p>
             <h2 className="mt-4 text-h2 font-semibold">From client websites to <span className="accent">business platforms.</span></h2>
             <p className="mt-6 text-[17px] leading-relaxed text-ink/65">
-              We started by building websites for hospitals, clinics and brands — and kept seeing the same mess behind them: orders in spreadsheets, deliveries over calls.
+              We started by building websites for hospitals, clinics and brands, and kept seeing the same mess behind them: orders in spreadsheets, deliveries over calls.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-ink/65">
               So we built the systems behind the storefront too. Today we do both: the face of a business and the software that runs it.
@@ -74,7 +74,7 @@ export default function AboutPage() {
           <Reveal delay={0.06} className="bg-white p-10 sm:p-14">
             <p className="eyebrow text-ink"><span className="size-1.5 rounded-full bg-ink" /> Vision</p>
             <p className="mt-6 text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
-              To be the technology partner growing businesses in India — and beyond — trust to engineer their operations.
+              To be the technology partner growing businesses in India and beyond trust to engineer their operations.
             </p>
           </Reveal>
         </div>

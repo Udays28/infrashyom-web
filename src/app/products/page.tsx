@@ -8,9 +8,9 @@ import { products } from "@/content/products";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Products — Order, Delivery, Vendor & Sports Management Software",
+  title: "Products: Order, Delivery, Vendor & Sports Management Software",
   description:
-    "FlowTrack order management, Trackify sales & delivery management with NimbusPost integration, Vendooos vendor & finance operations, and SportBuzz sports management — software products by Infrashyom.",
+    "FlowTrack order management, Trackify sales & delivery management with NimbusPost integration, Vendooos vendor & finance operations, and SportBuzz sports management. Software products by Infrashyom.",
   path: "/products",
 });
 
@@ -20,7 +20,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products & solutions"
         title={<>Platforms for the work <span className="accent">behind</span> the business</>}
-        intro="Each product started as a real operational problem — orders, deliveries, vendors, tournaments. Use them as they are, or as the foundation for a system tailored to you."
+        intro="Each product started as a real operational problem: orders, deliveries, vendors, tournaments. Use them as they are, or as the foundation for a system tailored to you."
         crumbs={[{ label: "Products", href: "/products" }]}
       />
       <section className="bg-paper py-20 sm:py-28">
@@ -51,7 +51,7 @@ export default function ProductsPage() {
       </section>
       <CtaBand
         title="See a product in action"
-        body="Book a walkthrough and we'll show how the platform maps to your workflow — and what we'd tailor for you."
+        body="Book a walkthrough and we'll show how the platform maps to your workflow, and what we'd tailor for you."
         formLabel="Request a demo" formHref="/contact?type=demo"
       />
     </>

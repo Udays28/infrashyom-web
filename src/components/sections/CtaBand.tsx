@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 /** Closing lime band: one big friendly line and the three ways to reach us. */
 export function CtaBand({
   title = "Chalo, baat karte hain.",
-  body = "Tell us what's slowing your business down. We reply within one business day — no sales pressure.",
+  body = "Tell us what's slowing your business down. We reply within one business day. No sales pressure.",
   formHref = "/contact",
   formLabel = "Send us your project details",
 }: {

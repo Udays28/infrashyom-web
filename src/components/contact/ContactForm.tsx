@@ -152,7 +152,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
       >
         {pending ? (
           <>
-            <Loader2 className="size-4 animate-spin" aria-hidden /> Sending — this takes a few seconds…
+            <Loader2 className="size-4 animate-spin" aria-hidden /> Sending, this takes a few seconds…
           </>
         ) : (
           <>

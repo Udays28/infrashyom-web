@@ -43,7 +43,7 @@ function proofName(p: Service["proof"][number]) {
   const item = p.kind === "work" ? getProject(p.slug) : getProduct(p.slug);
   if (!item) return null;
   return {
-    name: item.name.split(" — ")[0],
+    name: item.name.split(" · ")[0],
     href: `/${p.kind === "work" ? "work" : "products"}/${p.slug}`,
   };
 }
@@ -157,7 +157,7 @@ export function ServicePicker() {
             >
               Bata do
             </Link>{" "}
-            — we&apos;ll figure it out together.
+            and we&apos;ll figure it out together.
           </span>
         </p>
       </div>

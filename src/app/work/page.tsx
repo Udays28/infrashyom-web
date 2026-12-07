@@ -6,7 +6,7 @@ import { products } from "@/content/products";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Our Work — Portfolio & Case Studies",
+  title: "Our Work: Portfolio & Case Studies",
   description:
     "Hospital and clinic websites, B2B healthcare platforms, Shopify stores and business software built by Infrashyom. Explore live projects and case studies.",
   path: "/work",
@@ -18,7 +18,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Our work"
         title={<>Live platforms for <span className="accent">real businesses.</span></>}
-        intro="119+ projects delivered for 50+ clients across healthcare, commerce, retail, sports and creative industries. Here is a selection of live platforms — filter by industry, open a case study, or visit the site yourself."
+        intro="119+ projects delivered for 50+ clients across healthcare, commerce, retail, sports and creative industries. Here is a selection of live platforms. Filter by industry, open a case study, or visit the site yourself."
         crumbs={[{ label: "Work", href: "/work" }]}
       />
       <section className="bg-paper py-16 sm:py-24">

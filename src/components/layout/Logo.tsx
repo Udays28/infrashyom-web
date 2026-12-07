@@ -7,7 +7,7 @@ export function Logo({ className, onClick, tone = "dark" }: { className?: string
     <Link
       href="/"
       onClick={onClick}
-      aria-label="Infrashyom — home"
+      aria-label="Infrashyom home"
       className={cn(
         "font-display inline-flex text-[24px] font-extrabold leading-none tracking-[-0.045em]",
         tone === "light" ? "text-white" : "text-ink",

@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Software Development & IT Services",
   description:
-    "Custom software development, web applications, e-commerce, business automation, mobile apps and technology consulting from Infrashyom — a software development company in India.",
+    "Custom software development, web applications, e-commerce, business automation, mobile apps and technology consulting from Infrashyom, a software development company in India.",
   path: "/services",
 });
 
@@ -55,7 +55,7 @@ export default function ServicesPage() {
       </section>
       <CtaBand
         title="Not sure which service you need?"
-        body="Most projects span more than one. Describe the problem and we will recommend the right mix — honestly."
+        body="Most projects span more than one. Describe the problem and we will recommend the right mix, honestly."
         formLabel="Request a proposal" formHref="/contact?type=proposal"
       />
     </>

@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 const stepIcons = [Search, ClipboardList, PenTool, Code2, TestTube2, Rocket, LifeBuoy];
 
 export const metadata = pageMeta({
-  title: "Our Process — How We Deliver Software",
+  title: "Our Process: How We Deliver Software",
   description:
     "From understanding your business to deployment and long-term support: the seven-stage process Infrashyom follows to deliver reliable software and websites.",
   path: "/process",
@@ -57,7 +57,7 @@ export default function ProcessPage() {
           </ol>
         </div>
       </section>
-      <CtaBand title="Ready for step one?" body="It starts with a conversation about your business — no commitment, no jargon." formLabel="Book a consultation" formHref="/contact?type=consultation" />
+      <CtaBand title="Ready for step one?" body="It starts with a conversation about your business. No commitment, no jargon." formLabel="Book a consultation" formHref="/contact?type=consultation" />
     </>
   );
 }

@@ -21,10 +21,10 @@ export const team: Person[] = [
     role: "Founder & CEO",
     leadership: true,
     // DRAFT bio — describes role only; replace with Uday's own background (education, experience) when ready.
-    bio: "Uday founded Infrashyom to help growing businesses replace spreadsheets, phone calls and WhatsApp threads with software that actually runs their operations. He leads the company's strategy, client partnerships and product direction — from client websites and online stores to Infrashyom's own platforms: FlowTrack, Trackify, Vendooos and SportBuzz.",
+    bio: "Uday founded Infrashyom to help growing businesses replace spreadsheets, phone calls and WhatsApp threads with software that actually runs their operations. He leads the company's strategy, client partnerships and product direction, from client websites and online stores to Infrashyom's own platforms: FlowTrack, Trackify, Vendooos and SportBuzz.",
     photo: "/team/uday-sharma.webp",
     linkedin: null, // TODO(confirm): Uday's LinkedIn URL
-    statement: "Good software should make a business simpler to run — not add another tool to manage.",
+    statement: "Good software should make a business simpler to run, not add another tool to manage.",
     focus: ["Product strategy", "Client partnerships", "Software delivery", "Business automation"],
   },
 ];
@@ -48,7 +48,7 @@ export const industries: Industry[] = [
     name: "Healthcare",
     icon: "heart",
     headline: "Digital front doors for hospitals, clinics and life-science providers",
-    body: "Patients judge care quality before they ever walk in. We build healthcare websites that explain specialities clearly, surface the right doctor fast and make booking effortless — including B2B portals for regulated providers.",
+    body: "Patients judge care quality before they ever walk in. We build healthcare websites that explain specialities clearly, surface the right doctor fast and make booking effortless, including B2B portals for regulated providers.",
     needs: ["Department & doctor discovery", "Appointment requests", "Trust signals & patient education", "Compliance-aware B2B journeys"],
     proof: [
       { kind: "work", slug: "lake-city-hospital" },
@@ -60,7 +60,7 @@ export const industries: Industry[] = [
     slug: "ecommerce",
     name: "E-commerce & D2C",
     icon: "cart",
-    headline: "Stores that sell — and systems that fulfil",
+    headline: "Stores that sell, and systems that fulfil",
     body: "From the storefront to the courier, we help D2C brands sell online and keep orders moving: Shopify stores up front, order and delivery management behind.",
     needs: ["Storefront design & setup", "Order management", "Shipping & logistics integration", "Customer updates"],
     proof: [
@@ -95,7 +95,7 @@ export const industries: Industry[] = [
     name: "Startups",
     icon: "rocket",
     headline: "From idea to a product people can use",
-    body: "We help founders scope an MVP, choose a sensible stack and ship quickly — then replace spreadsheets with real operations software as they scale.",
+    body: "We help founders scope an MVP, choose a sensible stack and ship quickly, then replace spreadsheets with real operations software as they scale.",
     needs: ["MVP scoping", "Fast, modern builds", "Order & ops tooling", "A partner who can grow with you"],
     proof: [{ kind: "product", slug: "flowtrack" }],
   },
@@ -126,7 +126,7 @@ export const processSteps = [
   {
     n: "01",
     title: "Understand the business",
-    body: "We start with your goals, customers and day-to-day operations — not with technology. Workshops and walkthroughs show us how work really flows.",
+    body: "We start with your goals, customers and day-to-day operations, not with technology. Workshops and walkthroughs show us how work really flows.",
     outputs: ["Goals & success criteria", "Stakeholder interviews", "Current-process map"],
   },
   {
@@ -162,7 +162,7 @@ export const processSteps = [
   {
     n: "07",
     title: "Support & evolution",
-    body: "We stay on after launch — fixing, improving and extending the system as your business grows.",
+    body: "We stay on after launch, fixing, improving and extending the system as your business grows.",
     outputs: ["Maintenance", "Enhancements", "Ongoing advice"],
   },
 ] as const;
@@ -211,7 +211,7 @@ export const engagementModels = [
   {
     title: "Support & growth",
     best: "Live systems that need care",
-    body: "Ongoing maintenance, improvements and new features for platforms we built — or ones you already run.",
+    body: "Ongoing maintenance, improvements and new features for platforms we built, or ones you already run.",
     points: ["Monitoring & fixes", "Enhancements", "Priority response"],
   },
 ];
@@ -219,11 +219,11 @@ export const engagementModels = [
 export const faqs = [
   {
     q: "What kind of businesses do you work with?",
-    a: "Startups, growing SMBs and established organisations — across healthcare, e-commerce, retail and fashion, sports, creative industries and more. If your business runs on spreadsheets, calls and chat groups, we can probably help.",
+    a: "Startups, growing SMBs and established organisations across healthcare, e-commerce, retail and fashion, sports, creative industries and more. If your business runs on spreadsheets, calls and chat groups, we can probably help.",
   },
   {
     q: "How much does a project cost?",
-    a: "It depends on scope. A business website, an online store and a custom operations platform are very different investments. After a short discovery conversation we share a clear, itemised estimate — no surprises later.",
+    a: "It depends on scope. A business website, an online store and a custom operations platform are very different investments. After a short discovery conversation we share a clear, itemised estimate. No surprises later.",
   },
   {
     q: "How long does it take?",

@@ -37,7 +37,7 @@ const chats: Chat[] = [
     msgs: [
       { from: "client", text: "Patients call the front desk just to ask which doctor sits when." },
       { from: "client", text: "Can they find our departments and doctors online?" },
-      { from: "us", text: "Done — every department and specialist gets their own page." },
+      { from: "us", text: "Done. Every department and specialist gets their own page." },
       { from: "us", text: "And patients can request an appointment right from the site." },
       { from: "card" },
     ],
@@ -52,10 +52,10 @@ const chats: Chat[] = [
     time: "11:15",
     avatar: "ink",
     msgs: [
-      { from: "client", text: "Ghar jaisa khana bechte hain — pickles, laddus, atta." },
+      { from: "client", text: "Ghar jaisa khana bechte hain: pickles, laddus, atta." },
       { from: "client", text: "Par saare orders WhatsApp pe aate hain 😅" },
       { from: "us", text: "Chalo, proper store banate hain." },
-      { from: "us", text: "Browse, add to cart, pay — orders land in one place." },
+      { from: "us", text: "Browse, add to cart, pay. Orders land in one place." },
       { from: "card" },
     ],
   },
@@ -103,7 +103,7 @@ const chats: Chat[] = [
     avatar: "ink",
     msgs: [
       { from: "client", text: "We need a website that feels as premium as the care we give." },
-      { from: "us", text: "Calm, fast and modern — for women's health, IVF and 3D laparoscopy." },
+      { from: "us", text: "Calm, fast and modern, for women's health, IVF and 3D laparoscopy." },
       { from: "card" },
     ],
   },
@@ -119,7 +119,7 @@ const chats: Chat[] = [
     msgs: [
       { from: "client", text: "Companies order gifts in bulk, and our catalogue lives in PDFs." },
       { from: "us", text: "Let's put it in a store they can actually shop." },
-      { from: "us", text: "Branded diaries, drinkware and curated hampers — all browsable." },
+      { from: "us", text: "Branded diaries, drinkware and curated hampers, all browsable." },
       { from: "card" },
     ],
   },

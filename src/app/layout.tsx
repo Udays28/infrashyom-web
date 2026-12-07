@@ -18,7 +18,7 @@ const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: [
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Infrashyom — Custom Software & Web Development Company in India",
+    default: "Infrashyom | Custom Software & Web Development Company in India",
     template: "%s | Infrashyom",
   },
   description: site.description,
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: site.name,
-    title: "Infrashyom — Engineering Technology. Empowering Businesses.",
+    title: "Infrashyom | Engineering Technology. Empowering Businesses.",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
     site: "@InfraShyom",
-    title: "Infrashyom — Engineering Technology. Empowering Businesses.",
+    title: "Infrashyom | Engineering Technology. Empowering Businesses.",
     description: site.description,
   },
   robots: { index: true, follow: true },

@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqs } from "@/content/company";
 
 export const metadata = pageMeta({
-  title: "Contact Us — Discuss Your Project",
+  title: "Contact Us: Discuss Your Project",
   description: `Talk to Infrashyom about custom software, web development or e-commerce. Email ${site.email}, call ${site.phone}, or send a project enquiry.`,
   path: "/contact",
 });
@@ -109,7 +109,7 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="FAQ"
             title={<>Questions we <span className="accent">hear often.</span></>}
-            intro="Still unsure? WhatsApp or call us — happy to talk it through."
+            intro="Still unsure? WhatsApp or call us. Happy to talk it through."
             className="lg:flex-col lg:items-start"
           />
           <Faq items={faqs} />

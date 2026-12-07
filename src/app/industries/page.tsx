@@ -13,7 +13,7 @@ import { getProduct } from "@/content/products";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Industries — Healthcare, E-commerce, Retail, Sports & More",
+  title: "Industries: Healthcare, E-commerce, Retail, Sports & More",
   description:
     "Software and web development for healthcare providers, e-commerce and D2C brands, retail and fashion, sports organisations, startups and enterprises.",
   path: "/industries",
@@ -25,7 +25,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title={<>Deep in the details of <span className="accent">your industry</span></>}
-        intro="Good software understands the business it serves. Here is where we have built — and what we have learned."
+        intro="Good software understands the business it serves. Here is where we have built, and what we have learned."
         crumbs={[{ label: "Industries", href: "/industries" }]}
       >
         <ul className="mt-10 flex flex-wrap gap-2">
@@ -46,7 +46,7 @@ export default function IndustriesPage() {
               .map((p) => {
                 if (p.kind === "work") {
                   const w = getProject(p.slug);
-                  return w && { href: `/work/${w.slug}`, name: w.name.split(" — ")[0], img: `/work/${w.slug}.webp`, mockup: null };
+                  return w && { href: `/work/${w.slug}`, name: w.name.split(" · ")[0], img: `/work/${w.slug}.webp`, mockup: null };
                 }
                 const pr = getProduct(p.slug);
                 return pr && { href: `/products/${pr.slug}`, name: pr.name, img: null, mockup: pr.mockup };
