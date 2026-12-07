@@ -19,7 +19,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title={<>Technology services built around <span className="accent text-lime">how your business runs</span></>}
+        title={<>Technology services built around <span className="accent">how your business runs</span></>}
         intro="We combine software engineering, web development and practical consulting to help businesses replace manual work with reliable digital systems."
         crumbs={[{ label: "Services", href: "/services" }]}
       />
@@ -56,7 +56,7 @@ export default function ServicesPage() {
       <CtaBand
         title="Not sure which service you need?"
         body="Most projects span more than one. Describe the problem and we will recommend the right mix — honestly."
-        primary={{ label: "Request a proposal", href: "/contact?type=proposal" }}
+        formLabel="Request a proposal" formHref="/contact?type=proposal"
       />
     </>
   );

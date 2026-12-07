@@ -26,7 +26,7 @@ export function Footer() {
       <div className="container-x relative pb-10 pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo />
+            <Logo tone="light" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/55">
               We build the software businesses run on — operations platforms, web applications and online stores, engineered in India for clients everywhere.
             </p>

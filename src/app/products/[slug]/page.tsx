@@ -51,8 +51,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         title={
           <>
             {p.name}
-            <span className="text-lime">.</span>
-            <span className="mt-3 block text-white/45">{p.tagline}</span>
+            <span className="mt-3 block text-ink/45">{p.tagline}</span>
           </>
         }
         intro={p.summary}
@@ -62,13 +61,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         ]}
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href={`/contact?type=demo&product=${p.slug}`}>Request a demo</Button>
-          <Button href="#how-it-works" variant="outline-light" arrow={false}>How it works</Button>
+          <Button href={`/contact?type=demo&product=${p.slug}`} variant="dark">Request a demo</Button>
+          <Button href="#how-it-works" variant="outline-dark" arrow={false}>How it works</Button>
         </div>
         <Reveal delay={0.15} y={40} className="relative mt-16">
           <div className="absolute inset-x-20 -bottom-10 top-20 bg-radial from-lime/10 to-transparent to-70%" aria-hidden />
           <ProductMockup kind={p.mockup} className="relative mx-auto max-w-4xl" />
-          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-white/30">Illustrative interface · sample data</p>
+          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-ink/40">Illustrative interface · sample data</p>
         </Reveal>
       </PageHero>
 
@@ -87,12 +86,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="h-full rounded-3xl bg-ink p-8 text-white sm:p-10">
-              <p className="eyebrow text-lime"><span className="size-1.5 rounded-full bg-lime" /> The solution</p>
-              <p className="mt-6 text-xl leading-relaxed text-white/85 sm:text-2xl">{p.solution}</p>
+            <div className="h-full rounded-3xl bg-lime p-8 text-ink sm:p-10">
+              <p className="eyebrow text-ink"><span className="size-1.5 rounded-full bg-ink" /> The solution</p>
+              <p className="mt-6 text-xl leading-relaxed text-ink/85 sm:text-2xl">{p.solution}</p>
               <div className="mt-10 grid grid-cols-2 gap-3">
                 {p.benefits.map((b) => (
-                  <div key={b} className="rounded-xl border border-white/10 p-4 text-[14px] leading-snug text-white/70">{b}</div>
+                  <div key={b} className="rounded-xl border border-ink/15 p-4 text-[14px] leading-snug text-ink/70">{b}</div>
                 ))}
               </div>
             </div>
@@ -124,35 +123,35 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* Features */}
-      <section className="dark-surface bg-ink py-20 text-white sm:py-28">
+      <section className="bg-lime py-20 text-ink sm:py-28">
         <div className="container-x">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow text-lime"><span className="size-1.5 rounded-full bg-lime" /> Capabilities</p>
+              <p className="eyebrow text-ink"><span className="size-1.5 rounded-full bg-ink" /> Capabilities</p>
               <h2 className="mt-4 text-h2 font-semibold">What&apos;s inside</h2>
             </div>
             {p.integrations.length > 0 && (
               <ul className="flex flex-wrap gap-2">
                 {p.integrations.map((it) => (
-                  <li key={it.name} className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-2 text-[14px] text-lime">
+                  <li key={it.name} className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-[14px] text-ink">
                     <Plug className="size-4" aria-hidden /> {it.name}
-                    <span className="text-white/45">· {it.note}</span>
+                    <span className="text-ink/45">· {it.note}</span>
                   </li>
                 ))}
               </ul>
             )}
           </Reveal>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
             {p.features.map((f, i) => (
-              <Reveal key={f.title} delay={(i % 3) * 0.05} className="bg-ink p-8">
-                <Check className="size-5 text-lime" aria-hidden />
+              <Reveal key={f.title} delay={(i % 3) * 0.05} className="bg-white p-8">
+                <Check className="size-5 text-ink" aria-hidden />
                 <h3 className="mt-5 text-lg font-semibold tracking-tight">{f.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/55">{f.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink/55">{f.body}</p>
               </Reveal>
             ))}
           </div>
           {!p.featuresConfirmed && (
-            <p className="mt-8 flex items-start gap-2 text-[13px] text-white/40">
+            <p className="mt-8 flex items-start gap-2 text-[13px] text-ink/40">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
               Capabilities describe the product&apos;s scope. Exact configuration varies by deployment — request a walkthrough to see it live.
             </p>
@@ -193,8 +192,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <CtaBand
         title={`See ${p.name} with your own workflow`}
         body="We'll walk you through the platform and discuss how it can be configured or extended for your business."
-        primary={{ label: "Request a demo", href: `/contact?type=demo&product=${p.slug}` }}
-        secondary={{ label: "Talk to our team", href: "/contact" }}
+        formLabel="Request a demo" formHref={`/contact?type=demo&product=${p.slug}`}
       />
     </>
   );

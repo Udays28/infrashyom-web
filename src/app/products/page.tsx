@@ -19,7 +19,7 @@ export default function ProductsPage() {
     <>
       <PageHero
         eyebrow="Products & solutions"
-        title={<>Platforms for the work <span className="accent text-lime">behind</span> the business</>}
+        title={<>Platforms for the work <span className="accent">behind</span> the business</>}
         intro="Each product started as a real operational problem — orders, deliveries, vendors, tournaments. Use them as they are, or as the foundation for a system tailored to you."
         crumbs={[{ label: "Products", href: "/products" }]}
       />
@@ -52,7 +52,7 @@ export default function ProductsPage() {
       <CtaBand
         title="See a product in action"
         body="Book a walkthrough and we'll show how the platform maps to your workflow — and what we'd tailor for you."
-        primary={{ label: "Request a demo", href: "/contact?type=demo" }}
+        formLabel="Request a demo" formHref="/contact?type=demo"
       />
     </>
   );

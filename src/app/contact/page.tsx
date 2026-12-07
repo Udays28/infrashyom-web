@@ -33,7 +33,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title={<>Let&apos;s build something <span className="accent text-lime">together</span></>}
+        title={<>Let&apos;s build something <span className="accent">together.</span></>}
         intro="Tell us about your business and what you'd like to improve. We aim to reply to every enquiry within one business day."
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
@@ -44,9 +44,9 @@ export default function ContactPage() {
           </Suspense>
 
           <aside className="space-y-6">
-            <div className="rounded-3xl bg-ink p-8 text-white">
+            <div className="rounded-3xl border-[1.5px] border-ink bg-lime p-8 shadow-[6px_6px_0_0_#0a0a0a]">
               <h2 className="text-xl font-semibold tracking-tight">Reach us directly</h2>
-              <ul className="mt-6 divide-y divide-white/[0.08]">
+              <ul className="mt-6 divide-y divide-ink/10">
                 {channels.map(({ icon: Icon, label, value, href }) => (
                   <li key={label}>
                     <a
@@ -54,12 +54,12 @@ export default function ContactPage() {
                       {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-center gap-4 py-4"
                     >
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-white text-ink transition-colors group-hover:bg-ink group-hover:text-lime">
                         <Icon className="size-4" aria-hidden />
                       </span>
                       <span>
-                        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">{label}</span>
-                        <span className="block text-[15px] text-white/90">{value}</span>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">{label}</span>
+                        <span className="block text-[15px] font-semibold text-ink">{value}</span>
                       </span>
                     </a>
                   </li>

@@ -96,18 +96,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <section className="dark-surface bg-ink py-20 text-white sm:py-28">
+      <section className="border-y border-ink/[0.07] bg-white py-20 text-ink sm:py-28">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow text-lime"><span className="size-1.5 rounded-full bg-lime" /> What we deliver</p>
+            <p className="eyebrow text-ink/60"><span className="size-1.5 rounded-full bg-lime-600" /> What we deliver</p>
             <h2 className="mt-4 max-w-2xl text-h2 font-semibold">How we solve it</h2>
           </Reveal>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-2">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 md:grid-cols-2">
             {s.deliverables.map((d, i) => (
-              <Reveal key={d.title} delay={i * 0.05} className="bg-ink p-8 sm:p-10">
-                <span className="font-mono text-[12px] text-lime">0{i + 1}</span>
+              <Reveal key={d.title} delay={i * 0.05} className="bg-white p-8 sm:p-10">
+                <span className="font-mono text-[12px] text-ink">0{i + 1}</span>
                 <h3 className="mt-5 text-xl font-semibold tracking-tight">{d.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/60">{d.body}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink/60">{d.body}</p>
               </Reveal>
             ))}
           </div>
@@ -179,7 +179,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <CtaBand
         title={`Let's talk about your ${s.title.toLowerCase()} needs`}
-        primary={{ label: "Request a proposal", href: `/contact?type=proposal&service=${s.slug}` }}
+        formLabel="Request a proposal" formHref={`/contact?type=proposal&service=${s.slug}`}
       />
     </>
   );

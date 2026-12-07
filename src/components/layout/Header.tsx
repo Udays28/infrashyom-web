@@ -36,18 +36,18 @@ export function Header() {
   return (
     <header
       className={cn(
-        "dark-surface fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out-expo",
-        scrolled || open ? "bg-ink border-b border-white/[0.06]" : "bg-transparent border-b border-transparent",
+        "fixed inset-x-0 top-0 z-50 bg-white transition-[border-color,box-shadow] duration-300",
+        scrolled || open ? "border-b border-ink/[0.08] shadow-[0_6px_24px_-18px_rgba(0,0,0,0.35)]" : "border-b border-transparent",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-lime focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <Logo draw onClick={() => setOpen(false)} />
+        <Logo onClick={() => setOpen(false)} />
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.03] p-1">
+          <ul className="flex items-center gap-1 rounded-full border border-ink/[0.08] bg-paper p-1">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -55,7 +55,7 @@ export function Header() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
                     "rounded-full px-4 py-2 text-[14px] transition-colors",
-                    isActive(item.href) ? "bg-white/10 text-white" : "text-white/65 hover:text-white",
+                    isActive(item.href) ? "bg-ink text-white" : "text-ink/65 hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -68,7 +68,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden items-center gap-1.5 rounded-full bg-lime px-5 py-2.5 text-[14px] font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-lime transition-colors hover:bg-lime hover:text-ink sm:inline-flex"
           >
             Let&apos;s talk <ArrowUpRight className="size-4" aria-hidden />
           </Link>
@@ -78,7 +78,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-full border border-white/10 text-white lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -93,7 +93,7 @@ export function Header() {
             animate={{ opacity: 1, height: "calc(100dvh - 72px)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-y-auto bg-ink lg:hidden"
+            className="overflow-y-auto bg-white lg:hidden"
           >
             <nav aria-label="Mobile" className="container-x flex flex-col pb-10 pt-6">
               {[...nav, { label: "Contact", href: "/contact" }].map((item, i) => (
@@ -107,18 +107,18 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "flex items-center justify-between border-b border-white/[0.07] py-4 text-2xl font-medium tracking-tight",
-                      isActive(item.href) ? "text-lime" : "text-white",
+                      "font-display flex items-center justify-between border-b border-ink/[0.08] py-4 text-2xl font-semibold tracking-tight",
+                      isActive(item.href) ? "text-ink underline decoration-lime decoration-4 underline-offset-8" : "text-ink",
                     )}
                   >
                     {item.label}
-                    <ArrowUpRight className="size-5 text-white/30" aria-hidden />
+                    <ArrowUpRight className="size-5 text-ink/30" aria-hidden />
                   </Link>
                 </motion.div>
               ))}
-              <div className="mt-8 space-y-2 text-white/60">
-                <a href={`mailto:${site.email}`} className="block hover:text-white">{site.email}</a>
-                <a href={site.phoneHref} className="block hover:text-white">{site.phone}</a>
+              <div className="mt-8 space-y-2 text-ink/60">
+                <a href={`mailto:${site.email}`} className="block hover:text-ink">{site.email}</a>
+                <a href={site.phoneHref} className="block hover:text-ink">{site.phone}</a>
               </div>
             </nav>
           </motion.div>

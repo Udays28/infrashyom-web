@@ -17,7 +17,7 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Our work"
-        title={<>Live platforms for <span className="accent text-lime">real businesses.</span></>}
+        title={<>Live platforms for <span className="accent">real businesses.</span></>}
         intro="119+ projects delivered for 50+ clients across healthcare, commerce, retail, sports and creative industries. Here is a selection of live platforms — filter by industry, open a case study, or visit the site yourself."
         crumbs={[{ label: "Work", href: "/work" }]}
       />
@@ -26,7 +26,7 @@ export default function WorkPage() {
           <PortfolioGrid projects={projects} products={products} filters={filters} />
         </div>
       </section>
-      <CtaBand title="Want your business here next?" primary={{ label: "Let's build something together", href: "/contact" }} />
+      <CtaBand title="Want your business here next?" formLabel="Let's build something together" formHref="/contact" />
     </>
   );
 }

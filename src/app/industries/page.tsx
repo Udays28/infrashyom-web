@@ -24,14 +24,14 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title={<>Deep in the details of <span className="accent text-lime">your industry</span></>}
+        title={<>Deep in the details of <span className="accent">your industry</span></>}
         intro="Good software understands the business it serves. Here is where we have built — and what we have learned."
         crumbs={[{ label: "Industries", href: "/industries" }]}
       >
         <ul className="mt-10 flex flex-wrap gap-2">
           {industries.map((i) => (
             <li key={i.slug}>
-              <a href={`#${i.slug}`} className="inline-block rounded-full border border-white/15 px-4 py-2 text-[14px] text-white/75 hover:border-lime hover:text-lime">
+              <a href={`#${i.slug}`} className="inline-block rounded-full border-[1.5px] border-ink/15 bg-white px-4 py-2 text-[14px] font-medium text-ink/75 transition-colors hover:border-ink hover:bg-lime hover:text-ink">
                 {i.name}
               </a>
             </li>
@@ -57,7 +57,7 @@ export default function IndustriesPage() {
                 <article id={ind.slug} className="scroll-mt-28 grid gap-8 rounded-3xl border border-ink/[0.08] bg-white p-3 lg:grid-cols-[1fr_1.15fr]">
                   <div className="flex flex-col p-5 sm:p-8">
                     <div className="flex items-center gap-4">
-                      <span className="grid size-12 place-items-center rounded-xl bg-ink text-lime">
+                      <span className="grid size-12 place-items-center rounded-full bg-lime text-ink">
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <h2 className="text-3xl font-semibold tracking-tight">{ind.name}</h2>

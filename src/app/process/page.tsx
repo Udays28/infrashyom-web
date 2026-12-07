@@ -20,7 +20,7 @@ export default function ProcessPage() {
     <>
       <PageHero
         eyebrow="Our process"
-        title={<>A clear path from <span className="accent text-lime">idea to impact</span></>}
+        title={<>A clear path from <span className="accent">idea to impact</span></>}
         intro="No black boxes. You see working software early, give feedback often, and always know what happens next."
         crumbs={[{ label: "Process", href: "/process" }]}
       />
@@ -57,7 +57,7 @@ export default function ProcessPage() {
           </ol>
         </div>
       </section>
-      <CtaBand title="Ready for step one?" body="It starts with a conversation about your business — no commitment, no jargon." primary={{ label: "Book a consultation", href: "/contact?type=consultation" }} secondary={{ label: "Request a proposal", href: "/contact?type=proposal" }} />
+      <CtaBand title="Ready for step one?" body="It starts with a conversation about your business — no commitment, no jargon." formLabel="Book a consultation" formHref="/contact?type=consultation" />
     </>
   );
 }

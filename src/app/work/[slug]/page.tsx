@@ -56,24 +56,24 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       />
       <PageHero
         eyebrow={p.industry}
-        title={<>{p.name}<span className="accent text-lime">.</span></>}
+        title={p.name}
         intro={p.summary}
         crumbs={[
           { label: "Work", href: "/work" },
           { label: p.name, href: `/work/${p.slug}` },
         ]}
       >
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.k} className="bg-ink p-5">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">{f.k}</dt>
-              <dd className="mt-2 text-[15px] text-white/90">{f.v}</dd>
+            <div key={f.k} className="bg-white p-5">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">{f.k}</dt>
+              <dd className="mt-2 text-[15px] text-ink/90">{f.v}</dd>
             </div>
           ))}
-          <div className="bg-ink p-5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">Live site</dt>
+          <div className="bg-white p-5">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">Live site</dt>
             <dd className="mt-2">
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[15px] text-lime hover:underline">
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[15px] font-semibold underline decoration-lime decoration-[3px] underline-offset-4">
                 {p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} <ArrowUpRight className="size-4" aria-hidden />
               </a>
             </dd>
@@ -129,23 +129,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section className="dark-surface bg-ink py-20 text-white sm:py-28">
+      <section className="border-y border-ink/[0.07] bg-white py-20 text-ink sm:py-28">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow text-lime"><span className="size-1.5 rounded-full bg-lime" /> Key functionality</p>
+            <p className="eyebrow text-ink/60"><span className="size-1.5 rounded-full bg-lime-600" /> Key functionality</p>
             <h2 className="mt-4 text-h2 font-semibold">What the platform does</h2>
           </Reveal>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
             {p.highlights.map((h, i) => (
-              <Reveal as="li" key={h} delay={(i % 3) * 0.05} className="flex items-start gap-3 bg-ink p-6">
-                <Check className="mt-0.5 size-5 shrink-0 text-lime" aria-hidden />
-                <span className="text-[16px] text-white/80">{h}</span>
+              <Reveal as="li" key={h} delay={(i % 3) * 0.05} className="flex items-start gap-3 bg-white p-6">
+                <Check className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden />
+                <span className="text-[16px] text-ink/80">{h}</span>
               </Reveal>
             ))}
           </ul>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <Button href={p.url}>Visit live website</Button>
-            <Button href="/contact" variant="outline-light">Discuss a similar project</Button>
+            <Button href={p.url} variant="dark">Visit live website</Button>
+            <Button href="/contact" variant="outline-dark">Discuss a similar project</Button>
           </div>
         </div>
       </section>

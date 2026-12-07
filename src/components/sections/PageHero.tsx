@@ -21,12 +21,8 @@ export function PageHero({
 }) {
   const all = [{ label: "Home", href: "/" }, ...crumbs];
   return (
-    <section className="dark-surface relative overflow-hidden bg-ink pb-20 pt-36 text-white sm:pt-44">
-      <div className="grid-lines mask-radial absolute inset-0" aria-hidden />
-      <div
-        className="absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 bg-radial from-lime/[0.07] to-transparent to-70%"
-        aria-hidden
-      />
+    <section className="relative overflow-hidden border-b border-ink/[0.07] bg-white pb-16 pt-32 sm:pb-20 sm:pt-40">
+      <div aria-hidden className="dots absolute right-6 top-28 hidden size-36 text-ink/15 md:block" />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -41,26 +37,28 @@ export function PageHero({
       />
       <div className="container-x relative">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-white/45">
+          <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-ink/45">
             {all.map((c, i) => (
               <li key={c.href} className="flex items-center gap-1.5">
                 {i > 0 && <ChevronRight className="size-3.5" aria-hidden />}
                 {i === all.length - 1 ? (
-                  <span aria-current="page" className="text-white/80">{c.label}</span>
+                  <span aria-current="page" className="text-ink/80">{c.label}</span>
                 ) : (
-                  <Link href={c.href} className="hover:text-white">{c.label}</Link>
+                  <Link href={c.href} className="hover:text-ink">{c.label}</Link>
                 )}
               </li>
             ))}
           </ol>
         </nav>
         <Reveal>
-          <p className="eyebrow mt-10 text-lime">
-            <span className="size-1.5 rounded-full bg-lime" />
+          <p className="mt-8 inline-flex -rotate-2 items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 text-[13px] font-semibold">
+            <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-lime" />
             {eyebrow}
           </p>
-          <HeroTitle className="mt-5 max-w-4xl text-h1 font-semibold text-balance">{title}</HeroTitle>
-          {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60 text-pretty">{intro}</p>}
+          <HeroTitle className="mt-6 max-w-4xl text-[clamp(2.5rem,5.6vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance">
+            {title}
+          </HeroTitle>
+          {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/60 text-pretty">{intro}</p>}
         </Reveal>
         {children}
       </div>

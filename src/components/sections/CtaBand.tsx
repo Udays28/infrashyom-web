@@ -1,42 +1,58 @@
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhatsAppIcon } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 
+/** Closing lime band: one big friendly line and the three ways to reach us. */
 export function CtaBand({
-  title = "Have a process that deserves better software?",
-  body = "Tell us how your business runs today. We'll come back with a clear, honest view of what to build — and what not to.",
-  primary = { label: "Let's discuss your project", href: "/contact" },
-  secondary = { label: "Book a consultation", href: "/contact?type=consultation" },
+  title = "Chalo, baat karte hain.",
+  body = "Tell us what's slowing your business down. We reply within one business day — no sales pressure.",
+  formHref = "/contact",
+  formLabel = "Send us your project details",
 }: {
   title?: string;
   body?: string;
-  primary?: { label: string; href: string };
-  secondary?: { label: string; href: string };
+  formHref?: string;
+  formLabel?: string;
 }) {
   return (
-    <section className="bg-paper py-20 sm:py-28">
-      <div className="container-x">
+    <section className="relative overflow-hidden bg-lime py-20 sm:py-28">
+      <div aria-hidden className="dots absolute -left-6 top-8 h-32 w-48 text-ink/20" />
+      <div aria-hidden className="dots absolute -right-4 bottom-8 h-40 w-40 text-ink/20" />
+      <div className="container-x relative text-center">
         <Reveal>
-          <div className="dark-surface relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-white sm:px-14 sm:py-20">
-            <div className="grid-lines mask-radial absolute inset-0 opacity-70" aria-hidden />
-            <div className="absolute -right-24 -top-24 size-80 bg-radial from-lime/20 to-transparent to-70%" aria-hidden />
-            <div className="relative grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
-              <div>
-                <h2 className="text-h2 font-semibold text-balance">{title}</h2>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/60">{body}</p>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-                <Button href={primary.href}>{primary.label}</Button>
-                <Button href={secondary.href} variant="outline-light">
-                  {secondary.label}
-                </Button>
-                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-1 text-sm text-white/50 underline-offset-4 hover:text-lime hover:underline">
-                  or message us on WhatsApp →
-                </a>
-              </div>
-            </div>
-          </div>
+          <h2 className="mx-auto max-w-4xl text-[clamp(2.4rem,6.4vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-balance">{title}</h2>
+          <p className="mx-auto mt-6 max-w-xl text-[18px] leading-relaxed text-ink/75">{body}</p>
         </Reveal>
+        <Reveal delay={0.08} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={site.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-[16px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+          >
+            <WhatsAppIcon className="size-4" /> WhatsApp us
+          </a>
+          <a
+            href={site.phoneHref}
+            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-6 py-[14px] text-[16px] font-semibold transition-transform hover:-translate-y-0.5"
+          >
+            <Phone className="size-4" aria-hidden /> {site.phone}
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-6 py-[14px] text-[16px] font-semibold transition-transform hover:-translate-y-0.5"
+          >
+            <Mail className="size-4" aria-hidden /> {site.email}
+          </a>
+        </Reveal>
+        <p className="mt-8 text-[14px] text-ink/60">
+          Prefer a form?{" "}
+          <Link href={formHref} className="font-semibold underline underline-offset-4">
+            {formLabel}
+          </Link>
+        </p>
       </div>
     </section>
   );

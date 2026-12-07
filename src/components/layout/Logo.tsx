@@ -1,12 +1,20 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { LogoMark } from "./LogoMark";
 
-export function Logo({ className, onClick, draw }: { className?: string; onClick?: () => void; draw?: boolean }) {
+/** Wordmark: "infra" + "shyom" marked with the lime highlighter. */
+export function Logo({ className, onClick, tone = "dark" }: { className?: string; onClick?: () => void; tone?: "dark" | "light" }) {
   return (
-    <Link href="/" onClick={onClick} className={cn("group inline-flex items-center gap-2.5 text-white", className)} aria-label="Infrashyom — home">
-      <LogoMark className="w-11" draw={draw} />
-      <span className="text-[20px] font-semibold tracking-[-0.04em]">infrashyom</span>
+    <Link
+      href="/"
+      onClick={onClick}
+      aria-label="Infrashyom — home"
+      className={cn(
+        "font-display inline-flex text-[24px] font-extrabold leading-none tracking-[-0.045em]",
+        tone === "light" ? "text-white" : "text-ink",
+        className,
+      )}
+    >
+      infra<span className="hl text-ink">shyom</span>
     </Link>
   );
 }

@@ -27,9 +27,9 @@ export function FounderFeature({ person, headingLevel = "h2" }: { person: Person
       {person.statement && (
         <Reveal delay={0.05}>
           <blockquote className="mt-8 max-w-5xl text-[clamp(2rem,4.6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
-            <span className="accent text-lime">“</span>
+            <span className="accent">“</span>
             {person.statement}
-            <span className="accent text-lime">”</span>
+            <span className="accent">”</span>
           </blockquote>
         </Reveal>
       )}
