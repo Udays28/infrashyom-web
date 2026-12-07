@@ -80,7 +80,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/[0.07] pt-8 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
-            © <CopyrightYear /> {site.legalName}. All rights reserved.
+            © <CopyrightYear /> {site.legalName} All rights reserved.
             {site.cin ? ` CIN: ${site.cin}` : ""}
           </p>
           <ul className="flex gap-6">
