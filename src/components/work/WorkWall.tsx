@@ -221,11 +221,11 @@ export function WorkWall({ projects }: { projects: Project[] }) {
                   projects delivered. Only {projects.length} fit on this wall.
                 </p>
                 <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink/70">
-                  Want to see work from your industry? Ask Uday and he&apos;ll share the ones that match.
+                  Want to see work from your industry? Ask us and we&apos;ll share the ones that match.
                 </p>
               </div>
               <a
-                href={`${site.whatsappHref}?text=${encodeURIComponent("Hi Uday, can you show me projects similar to my business?")}`}
+                href={`${site.whatsappHref}?text=${encodeURIComponent("Hi Infrashyom, can you show me projects similar to my business?")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-lime transition-transform hover:-translate-y-0.5"

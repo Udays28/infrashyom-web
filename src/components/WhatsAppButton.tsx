@@ -10,7 +10,7 @@ const message = "Hi Infrashyom, I'd like to discuss a project.";
 
 /**
  * Floating WhatsApp chat button, bottom-right on every page.
- * Steps aside while an element marked `data-hide-wa` (the chat-with-Uday card) is on screen.
+ * Steps aside while an element marked `data-hide-wa` (the team chat card) is on screen.
  */
 export function WhatsAppButton() {
   const pathname = usePathname();

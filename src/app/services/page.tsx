@@ -16,7 +16,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title={<>Pick what you need. <span className="accent">We&apos;ll build it.</span></>}
-        intro="Six things we do really well. Add the ones that fit, send the list to Uday, and we&apos;ll take it from there."
+        intro="Six things we do really well. Add the ones that fit, send us the list, and we&apos;ll take it from there."
         crumbs={[{ label: "Services", href: "/services" }]}
       />
       <section className="bg-paper py-16 sm:py-24">

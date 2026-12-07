@@ -29,7 +29,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="rounded-[2rem] border-[1.5px] border-ink bg-lime p-10 text-center shadow-[7px_7px_0_0_#0a0a0a] outline-none sm:p-14">
         <CheckCircle2 className="mx-auto size-12 text-ink" aria-hidden />
-        <h2 className="mt-6 font-display text-3xl font-extrabold tracking-[-0.04em]">Got it. Uday will reply soon.</h2>
+        <h2 className="mt-6 font-display text-3xl font-extrabold tracking-[-0.04em]">Got it. We&apos;ll reply soon.</h2>
         <p className="mx-auto mt-3 max-w-md text-ink/70">{state.message}</p>
         <Link href="/work" className="mt-8 inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
           Explore our work meanwhile <ArrowUpRight className="size-4" aria-hidden />
@@ -156,7 +156,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
           </>
         ) : (
           <>
-            Send it to Uday <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+            Send enquiry <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </>
         )}
       </button>

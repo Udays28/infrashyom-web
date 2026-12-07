@@ -22,7 +22,7 @@ export const metadata = pageMeta({
 
 const next = [
   { n: "1", title: "You send", body: "A form, a WhatsApp, a voice note. Whatever is easiest.", color: "#7dd3fc" },
-  { n: "2", title: "Uday replies", body: "Within one business day, with real questions, not a sales script.", color: "#fff3a8" },
+  { n: "2", title: "We reply", body: "Within one business day, with real questions, not a sales script.", color: "#fff3a8" },
   { n: "3", title: "We talk it through", body: "A quick call to understand the problem. No commitment.", color: "#f9a8d4" },
 ];
 
@@ -31,9 +31,9 @@ export default function ContactPage() {
     {
       icon: WhatsAppIcon,
       label: "WhatsApp",
-      value: "Chat with Uday",
+      value: "Chat with us",
       note: "The quickest way to reach us",
-      href: `${site.whatsappHref}?text=${encodeURIComponent("Hi Uday, I'd like to talk about a project.")}`,
+      href: `${site.whatsappHref}?text=${encodeURIComponent("Hi Infrashyom, I'd like to talk about a project.")}`,
       cls: "bg-lime",
       tilt: "-rotate-1",
     },
@@ -48,7 +48,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={<>Say hi. <span className="accent">Your way.</span></>}
-        intro="WhatsApp, call, email or the form below. Every message reaches Uday, and we reply within one business day."
+        intro="WhatsApp, call, email or the form below. Every message reaches a real person, and we reply within one business day."
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
 

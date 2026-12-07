@@ -32,8 +32,8 @@ const icons: Record<Service["icon"], LucideIcon> = {
 
 function orderHref(picked: Service[]) {
   const text = picked.length
-    ? `Hi Uday, here's my order from your services menu:\n${picked.map((s) => `• ${s.title}`).join("\n")}\nCan we talk about it?`
-    : "Hi Uday, I'm not sure which service I need. Can you help me pick?";
+    ? `Hi Infrashyom, here's my order from your services menu:\n${picked.map((s) => `• ${s.title}`).join("\n")}\nCan we talk about it?`
+    : "Hi Infrashyom, I'm not sure which service I need. Can you help me pick?";
   return `${site.whatsappHref}?text=${encodeURIComponent(text)}`;
 }
 
@@ -64,7 +64,7 @@ function TornEdge() {
   );
 }
 
-/** Services as a menu: add what you need, and send the ticket to Uday on WhatsApp. */
+/** Services as a menu: add what you need, and send the ticket to us on WhatsApp. */
 export function ServiceMenu() {
   const [picked, setPicked] = useState<string[]>([]);
   const reduce = useReducedMotion();
@@ -224,7 +224,7 @@ export function ServiceMenu() {
               className="mt-6 flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-[15px] font-semibold text-lime transition-transform hover:-translate-y-0.5"
             >
               <WhatsAppIcon className="size-4" />{" "}
-              {chosen.length ? "Send my order to Uday" : "Help me pick"}
+              {chosen.length ? "Send my order" : "Help me pick"}
             </a>
             <p className="mt-3 text-center text-[12px] text-ink/45">
               Opens WhatsApp with your list ready.
@@ -252,7 +252,7 @@ export function ServiceMenu() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-lime"
             >
-              <WhatsAppIcon className="size-4" /> Send to Uday
+              <WhatsAppIcon className="size-4" /> Send order
             </a>
           </motion.div>
         )}

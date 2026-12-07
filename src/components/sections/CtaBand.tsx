@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { UdayChat } from "@/components/sections/UdayChat";
+import { TeamChat } from "@/components/sections/TeamChat";
 import { site } from "@/content/site";
 
-/** Closing lime band: a big friendly line, and a chat with Uday that opens WhatsApp. */
+/** Closing lime band: a big friendly line, and a chat with the team that opens WhatsApp. */
 export function CtaBand({
   title = "Chalo, baat karte hain.",
   body = "Tell us what's slowing your business down. We reply within one business day. No sales pressure.",
@@ -48,7 +48,7 @@ export function CtaBand({
         </Reveal>
 
         <Reveal delay={0.1}>
-          <UdayChat />
+          <TeamChat />
         </Reveal>
       </div>
     </section>
