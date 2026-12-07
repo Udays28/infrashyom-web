@@ -238,7 +238,7 @@ export const faqs = [
     a: "For custom projects, ownership and licensing are agreed in writing in the contract before work begins. We are happy to discuss source-code handover.",
   },
   {
-    q: "Do you work with clients outside Indore or outside India?",
+    q: "Do you work with clients outside Bhopal or outside India?",
     a: "Yes. We work remotely with clients across India and internationally, with regular video check-ins, shared progress boards and demos.",
   },
   {

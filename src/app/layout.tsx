@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "web application development",
     "e-commerce website development",
     "IT consulting company",
-    "software company Indore",
+    "software company Bhopal",
   ],
   authors: [{ name: site.legalName }],
   creator: site.legalName,

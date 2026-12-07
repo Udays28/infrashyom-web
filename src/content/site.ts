@@ -10,13 +10,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ishyom.com",
   tagline: "Engineering Technology. Empowering Businesses.",
   description:
-    "Infrashyom is a software development company in Indore, India, building custom business software, web applications and e-commerce platforms, from order management and logistics coordination to healthcare websites and online stores.",
+    "Infrashyom is a software development company in Bhopal, India, building custom business software, web applications and e-commerce platforms, from order management and logistics coordination to healthcare websites and online stores.",
   email: "support@ishyom.com",
   phone: "+91 94251 46972",
   phoneHref: "tel:+919425146972",
   whatsappHref: "https://wa.me/919425146972",
   address: {
-    locality: "Indore",
+    locality: "Bhopal",
     region: "Madhya Pradesh",
     country: "India",
     countryCode: "IN",

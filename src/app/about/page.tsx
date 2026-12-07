@@ -15,9 +15,9 @@ import { pageMeta } from "@/lib/seo";
 const valueIcons = [Target, ShieldCheck, Users, InfinityIcon];
 
 export const metadata = pageMeta({
-  title: "About Infrashyom: Software Engineering Company in Indore",
+  title: "About Infrashyom: Software Engineering Company in Bhopal",
   description:
-    "Infrashyom Nexus Pvt. Ltd. is a software engineering company in Indore, India, building operations software, web platforms and e-commerce for growing businesses.",
+    "Infrashyom Nexus Pvt. Ltd. is a software engineering company in Bhopal, India, building operations software, web platforms and e-commerce for growing businesses.",
   path: "/about",
 });
 

@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { Logo } from "./Logo";
-import { BackToTop, IndoreClock } from "./FooterBits";
+import { BackToTop, BhopalClock } from "./FooterBits";
 import { InstagramIcon, LinkedInIcon, XIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 const company = [
@@ -109,9 +109,9 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-8 text-[14px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
-            <IndoreClock />
+            <BhopalClock />
             <span className="inline-flex items-center gap-2">
-              <Chai /> Made with chai in Indore
+              <Chai /> Made with chai in Bhopal
             </span>
           </div>
           <BackToTop />

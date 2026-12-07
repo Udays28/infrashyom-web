@@ -56,7 +56,7 @@ export default function Home() {
                   <WhatsAppIcon className="size-4" /> WhatsApp us
                 </a>
               </div>
-              <p className="mt-5 text-[13px] text-ink/45">We reply within one business day · Indore, India</p>
+              <p className="mt-5 text-[13px] text-ink/45">We reply within one business day · Bhopal, India</p>
             </Reveal>
             {/* hand-drawn arrow towards the photo */}
             <svg
@@ -83,7 +83,7 @@ export default function Home() {
               />
             </div>
             <span className="absolute -left-1 bottom-10 -rotate-6 rounded-full border-[1.5px] border-ink bg-white px-4 py-2 text-[14px] font-semibold shadow-[4px_4px_0_0_#0a0a0a] sm:-left-4">
-              Uday · Founder, Indore
+              Uday · Founder, Bhopal
             </span>
             <span className="absolute right-2 top-10 rotate-[5deg] rounded-full bg-ink px-4 py-2 text-[14px] font-semibold text-lime sm:-right-3">
               50+ happy clients

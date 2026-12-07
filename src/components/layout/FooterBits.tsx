@@ -10,8 +10,8 @@ const subscribe = (cb: () => void) => {
   return () => clearInterval(id);
 };
 
-/** Live time in Indore; renders nothing until the browser knows the time. */
-export function IndoreClock() {
+/** Live time in Bhopal; renders nothing until the browser knows the time. */
+export function BhopalClock() {
   const time = useSyncExternalStore(subscribe, now, () => "");
   if (!time) return null;
   return (
@@ -21,7 +21,7 @@ export function IndoreClock() {
         <span className="relative inline-flex size-2 rounded-full bg-lime" />
       </span>
       <span>
-        <span className="font-semibold text-white">{time}</span> in Indore right now
+        <span className="font-semibold text-white">{time}</span> in Bhopal right now
       </span>
     </span>
   );
