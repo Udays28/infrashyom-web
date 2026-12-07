@@ -3,33 +3,17 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Code2,
-  Compass,
-  Globe,
   Hammer,
   MessageCircle,
-  ShoppingCart,
-  Smartphone,
   TrendingUp,
-  Workflow,
-  type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ShopifyResults } from "@/components/sections/ShopifyResults";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { WorkChats } from "@/components/work/WorkChats";
-import { services, type Service } from "@/content/services";
+import { ServicePicker } from "@/components/sections/ServicePicker";
 import { site } from "@/content/site";
-
-const serviceIcons: Record<Service["icon"], LucideIcon> = {
-  code: Code2,
-  globe: Globe,
-  cart: ShoppingCart,
-  workflow: Workflow,
-  compass: Compass,
-  smartphone: Smartphone,
-};
 
 const steps = [
   { icon: MessageCircle, title: "Talk", body: "Tell us how things run today — on a call, on WhatsApp, or over chai." },
@@ -143,39 +127,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── 3 · What we build ───────── */}
+      {/* ───────── 3 · What we build: pick your headache ───────── */}
       <section className="bg-paper py-20 sm:py-28">
         <div className="container-x">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.045em]">
-              What we <span className="hl">build.</span>
-            </h2>
+            <div>
+              <h2 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-extrabold leading-[1] tracking-[-0.045em]">
+                What&apos;s your <span className="hl">headache?</span>
+              </h2>
+              <p className="mt-4 text-[17px] text-ink/60">Pick one — we&apos;ll show you how we fix it.</p>
+            </div>
             <Link href="/services" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline">
               All services <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => {
-              const Icon = serviceIcons[s.icon];
-              return (
-                <Reveal as="li" key={s.slug} delay={(i % 3) * 0.05}>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="group flex h-full flex-col rounded-3xl border-[1.5px] border-transparent bg-white p-6 transition-colors duration-300 hover:border-ink"
-                  >
-                    <span className="grid size-12 place-items-center rounded-full bg-lime transition-transform duration-300 group-hover:-rotate-12">
-                      <Icon className="size-5" strokeWidth={2} aria-hidden />
-                    </span>
-                    <span className="font-display mt-6 flex items-center justify-between gap-3 text-[20px] font-bold tracking-[-0.025em]">
-                      {s.title}
-                      <ArrowRight className="size-4 shrink-0 text-ink/30 transition-all group-hover:translate-x-1 group-hover:text-ink" aria-hidden />
-                    </span>
-                    <span className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/60">{s.short}</span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <ServicePicker />
         </div>
       </section>
 
