@@ -111,8 +111,7 @@ function FooterCol({ title, links, className }: { title: string; links: { label:
   );
 }
 
-/** Captured into the static shell at build time; refreshed on each deploy. */
-async function CopyrightYear() {
-  "use cache";
+/** Rendered at build time; refreshed on each deploy. */
+function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }

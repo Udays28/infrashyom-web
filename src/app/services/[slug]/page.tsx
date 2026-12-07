@@ -15,7 +15,7 @@ import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 // All slugs are prerendered via generateStaticParams; params are read at the page level.
-export const instant = false;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));

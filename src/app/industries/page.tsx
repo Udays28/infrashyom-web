@@ -46,7 +46,7 @@ export default function IndustriesPage() {
               .map((p) => {
                 if (p.kind === "work") {
                   const w = getProject(p.slug);
-                  return w && { href: `/work/${w.slug}`, name: w.name.split(" — ")[0], img: `/work/${w.slug}.png`, mockup: null };
+                  return w && { href: `/work/${w.slug}`, name: w.name.split(" — ")[0], img: `/work/${w.slug}.webp`, mockup: null };
                 }
                 const pr = getProduct(p.slug);
                 return pr && { href: `/products/${pr.slug}`, name: pr.name, img: null, mockup: pr.mockup };

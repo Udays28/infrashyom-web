@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
 // All slugs are prerendered via generateStaticParams; params are read at the page level.
-export const instant = false;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <Reveal>
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink/[0.04] ring-1 ring-ink/[0.06]">
               <Image
-                src={`/work/${p.slug}.png`}
+                src={`/work/${p.slug}.webp`}
                 alt={`${p.name} website homepage on desktop`}
                 fill
                 priority

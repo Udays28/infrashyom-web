@@ -42,7 +42,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
             >
               {/* mobile thumbnail */}
               <span className="relative aspect-[4/3] w-20 overflow-hidden rounded-lg bg-ink-800 lg:hidden">
-                <Image src={`/work/${p.slug}.png`} alt="" fill sizes="80px" className="object-cover object-top" />
+                <Image src={`/work/${p.slug}.webp`} alt="" fill sizes="80px" className="object-cover object-top" />
               </span>
               <span className="hidden font-mono text-[12px] text-white/35 lg:block">{String(i + 1).padStart(2, "0")}</span>
               <span className="min-w-0">
@@ -82,7 +82,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                 {projects.map((p, i) => (
                   <Image
                     key={p.slug}
-                    src={`/work/${p.slug}.png`}
+                    src={`/work/${p.slug}.webp`}
                     alt=""
                     fill
                     sizes="360px"

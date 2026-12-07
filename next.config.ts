@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static export: `next build` writes the whole site to ./out
+ * (hosted as a Render Static Site — Publish Directory: out).
+ */
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true, // /about → /about/index.html, works on any static host
+  images: { unoptimized: true }, // no image server on static hosting; images are pre-compressed WebP
   turbopack: {
     rules: {
       "*.css": {

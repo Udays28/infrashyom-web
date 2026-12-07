@@ -10,14 +10,15 @@ export function pageMeta({
   description: string;
   path: string;
 }): Metadata {
+  const url = path === "/" ? "/" : `${path.replace(/\/$/, "")}/`;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       title: `${title} | ${site.name}`,
       description,
-      url: path,
+      url,
       siteName: site.name,
       type: "website",
       locale: "en_IN",

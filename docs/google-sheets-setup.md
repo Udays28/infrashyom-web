@@ -26,18 +26,17 @@ Every enquiry from the website's contact form is added as a new row in a Google 
 Add two environment variables:
 
 ```
-GOOGLE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec
-GOOGLE_SHEETS_SECRET=the-same-secret-you-put-in-the-script
+NEXT_PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/XXXXXXXX/exec
+NEXT_PUBLIC_GOOGLE_SHEETS_SECRET=the-same-secret-you-put-in-the-script
 ```
 
 - **Locally:** add them to `.env.local`, then restart `npm run dev`.
-- **Vercel:** go to Project → Settings → Environment Variables, add both, then redeploy.
+- **Render (Static Site):** Environment → add both, then redeploy. They are read at **build time**, so a redeploy is required after any change.
 
 ## 5. Test
 Submit the form at `/contact`. Within a few seconds a new row should appear with the date (IST), the enquiry type, name, company, email, phone, service, budget, details and **Status = New**. You can use the Status column to track leads (Contacted, Won, Lost).
 
 ## Notes
 - **If you edit the script later:** go to **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same URL; creating a new deployment gives you a new URL.
-- **Sheet and email together:** the Sheet works alongside email (`RESEND_API_KEY` or `CONTACT_WEBHOOK_URL`). The visitor sees success if at least one of them works, and failures are logged on the server.
-- **Spam protection:** the form already has a honeypot field and a rate limit of 5 submissions per 10 minutes per IP.
+- **Static site:** the form posts straight from the visitor's browser to the script, so the secret is visible in the page source. It only filters out random bots. The script itself rejects honeypot submissions, checks the name, email and details, and rate-limits to 3 enquiries per email per hour and 60 per hour overall (adjust `LIMIT_PER_EMAIL` / `LIMIT_PER_HOUR`).
 - **Formula safety:** values starting with `=`, `+`, `-` or `@` (phone numbers like +91…) are saved as plain text, so they can't run as formulas.

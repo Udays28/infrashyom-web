@@ -48,14 +48,14 @@ export default function AboutPage() {
           {/* collage: website → phone → operations software */}
           <Reveal delay={0.08} className="relative pb-10 pr-6 sm:pb-16 sm:pr-12" aria-hidden>
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)] ring-1 ring-ink/10">
-              <Image src="/work/lake-city-hospital.png" alt="" fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover object-top" />
+              <Image src="/work/lake-city-hospital.webp" alt="" fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover object-top" />
             </div>
             <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] overflow-hidden rounded-2xl shadow-2xl">
               <ProductMockup kind="orders" compact className="h-full" />
             </div>
             <div className="absolute -left-3 bottom-0 w-[22%] overflow-hidden rounded-[1.1rem] border-4 border-ink bg-ink shadow-2xl sm:-left-6">
               <div className="relative aspect-[390/844]">
-                <Image src="/work/mummas-cart-mobile.png" alt="" fill sizes="140px" className="object-cover object-top" />
+                <Image src="/work/mummas-cart-mobile.webp" alt="" fill sizes="140px" className="object-cover object-top" />
               </div>
             </div>
           </Reveal>

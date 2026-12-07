@@ -15,7 +15,7 @@ export function ProjectCard({ project, className, priority }: { project: Project
     >
       <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink/[0.04] ring-1 ring-ink/[0.06]">
         <Image
-          src={`/work/${project.slug}.png`}
+          src={`/work/${project.slug}.webp`}
           alt={`Homepage of ${project.name}`}
           fill
           sizes="(min-width: 768px) 45vw, 100vw"

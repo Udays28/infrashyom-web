@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
-import { submitEnquiry } from "@/app/contact/actions";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 import { budgets, enquiryTypes, type EnquiryState } from "@/lib/enquiry";
 import { cn } from "@/lib/cn";
 
@@ -152,7 +152,7 @@ export function ContactForm({ services, products }: { services: { slug: string; 
       >
         {pending ? (
           <>
-            <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
+            <Loader2 className="size-4 animate-spin" aria-hidden /> Sending — this takes a few seconds…
           </>
         ) : (
           <>

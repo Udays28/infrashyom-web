@@ -4,9 +4,11 @@ import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { projects } from "@/content/projects";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
-    url: `${site.url}${path}`,
+    url: `${site.url}${path}/`,
     priority,
     changeFrequency,
   });
